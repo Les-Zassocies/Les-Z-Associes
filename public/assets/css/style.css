@@ -190,6 +190,13 @@ h2 { font-size: var(--title-2); }
 .mission-card:focus-within { outline: 3px solid var(--ink); }
 .mission-more { font-weight: 600; }
 .mission-card:hover .mission-more { text-decoration: underline; }
+
+/* Détail d'une mission */
+.mission-detail { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-l); margin-top: var(--space-l); }
+.mission-detail > div { flex: 2 1 340px; min-width: 0; }
+.mission-info { flex: 1 1 280px; padding: 1.75rem; border-radius: var(--radius); background: var(--surface); }
+.mission-info h2 { font-size: 1.5rem; }
+.mission-info dd { margin: .3rem 0 var(--space-m); overflow-wrap: anywhere; }
 .empty { padding: 2rem; border-radius: var(--radius); background: var(--surface); }
 
 /* Page des actualités et événements */

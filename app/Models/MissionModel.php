@@ -21,7 +21,10 @@ class MissionModel extends Model
     protected $table         = 'missions';
     protected $primaryKey    = 'id';
     protected $returnType    = 'array';
-    protected $allowedFields = ['titre', 'categorie', 'resume', 'image', 'mise_en_avant'];
+    protected $allowedFields = [
+        'titre', 'categorie', 'resume', 'image', 'mise_en_avant',
+        'description', 'objectifs', 'lieux', 'resultats', 'date_debut', 'date_fin',
+    ];
     protected $useTimestamps = true;
 
     /**
