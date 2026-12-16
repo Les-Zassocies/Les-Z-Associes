@@ -55,6 +55,11 @@ $routes->group('admin', ['filter' => 'csrf'], static function (RouteCollection $
         $routes->post('missions/([0-9]{1,9})/photos', 'Admin\MissionPhoto::televerser/$1');
         $routes->post('missions/([0-9]{1,9})/photos/([0-9]{1,9})/supprimer', 'Admin\MissionPhoto::supprimer/$1/$2');
 
+        // Édition des textes du site (KAN-38). Modification en POST.
+        $routes->get('textes', 'Admin\Contenu::index');
+        $routes->get('textes/([0-9]{1,9})/modifier', 'Admin\Contenu::modifier/$1');
+        $routes->post('textes/([0-9]{1,9})/modifier', 'Admin\Contenu::mettreAJour/$1');
+
         $routes->get('adhesions', 'Admin\Adhesion::index');
         $routes->get('adhesions/export', 'Admin\Adhesion::exporter');
         $routes->get('newsletter', 'Admin\Newsletter::index');
