@@ -33,7 +33,7 @@ class Mission extends BaseController
     }
 
     /**
-     * Affiche une mission. Le contenu détaillé sera ajouté avec KAN-27.
+     * Affiche une mission en détail (KAN-27), avec ses photos (KAN-37).
      */
     public function detail(int $idMission): string
     {
