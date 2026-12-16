@@ -18,13 +18,12 @@ class AuthFilter implements FilterInterface
     /**
      * Bloque l'accès si l'administrateur n'est pas connecté.
      *
+     * Les paramètres de la signature sont imposés par FilterInterface,
+     * même s'ils ne sont pas tous utilisés ici.
+     *
      * @param array|null $arguments
      *
      * @return RequestInterface|ResponseInterface|void
-     *
-     * Signature imposée par FilterInterface ; les paramètres non utilisés
-     * ici sont obligatoires.
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function before(RequestInterface $request, $arguments = null)
     {
@@ -38,15 +37,12 @@ class AuthFilter implements FilterInterface
     /**
      * Aucun traitement après la requête.
      *
+     * Signature imposée par FilterInterface (paramètres non utilisés ici).
+     *
      * @param array|null $arguments
-     *
-     * @return void
-     *
-     * Signature imposée par FilterInterface ; les paramètres non utilisés
-     * ici sont obligatoires.
-     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function after(RequestInterface $request, ResponseInterface $response, $arguments = null)
     {
+        return null;
     }
 }
