@@ -157,6 +157,7 @@ h2 { font-size: var(--title-2); }
 .footer-top { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 2rem; margin-bottom: 2rem; }
 .footer-brand { margin: 0; font-size: 2rem; font-weight: 700; }
 .footer-title { font-size: .75rem; text-transform: uppercase; color: var(--yellow); }
+.contact { display: flex; flex-wrap: wrap; gap: var(--space-m); margin-bottom: var(--space-m); font-style: normal; }
 .socials { display: flex; flex-wrap: wrap; gap: 2rem; }
 .site-footer .socials a { text-decoration: underline; }
 .legal { margin: 2rem 0 0; font-size: .8rem; }
