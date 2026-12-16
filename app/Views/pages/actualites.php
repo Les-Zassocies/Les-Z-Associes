@@ -77,4 +77,29 @@ $titreMois          = ucfirst(Time::parse($calendrier->premierJour->format('Y-m-
         <?php endif ?>
     </section>
 </div>
+
+<section class="container section" id="liste" aria-labelledby="titre-actualites">
+    <h2 id="titre-actualites">Actualités</h2>
+    <?php if ($actualites === []) : ?>
+        <p class="empty">Aucune actualité pour le moment.</p>
+    <?php else : ?>
+        <div class="missions news-cards">
+            <?php foreach ($actualites as $actualite) : ?>
+                <article class="mission">
+                    <?php if ($actualite['image']) : ?>
+                        <img class="news-image" src="<?= esc(base_url($actualite['image']), 'attr') ?>" alt="" loading="lazy">
+                    <?php endif ?>
+                    <div class="mission-body">
+                        <time class="eyebrow" datetime="<?= esc($actualite['date_publication'], 'attr') ?>"><?= esc(Time::parse($actualite['date_publication'], null, 'fr_FR')->toLocalizedString('d MMMM yyyy')) ?></time>
+                        <h3><?= esc($actualite['titre']) ?></h3>
+                        <p><?= esc($actualite['extrait']) ?></p>
+                    </div>
+                </article>
+            <?php endforeach ?>
+        </div>
+        <?php if ($pager->getPageCount() > 1) : ?>
+            <?= $pager->links('default', 'site') ?>
+        <?php endif ?>
+    <?php endif ?>
+</section>
 <?= $this->endSection() ?>
