@@ -23,3 +23,11 @@ build/
 # Journaux générés par CodeIgniter
 writable/logs/*
 !writable/logs/index.html
+
+# Sessions, cache et uploads générés à l'exécution
+writable/session/*
+!writable/session/index.html
+writable/cache/*
+!writable/cache/index.html
+writable/debugbar/*
+!writable/debugbar/index.html
