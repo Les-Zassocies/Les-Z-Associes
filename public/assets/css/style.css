@@ -132,6 +132,20 @@ h2 { font-size: var(--title-2); }
 .values h3 { margin-bottom: .25rem; }
 .values p { margin: 0; color: var(--muted); }
 
+.section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-s);
+    margin-bottom: var(--space-m);
+}
+.section-head h2 { margin: 0; }
+.mission { background: var(--surface); border-radius: var(--radius); overflow: hidden; }
+.mission img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; }
+.mission-body { padding: var(--space-m); }
+.mission-body a { font-weight: 600; text-decoration: none; }
+
 /* Pied de page */
 .site-footer { background: var(--dark-bg); color: var(--dark-ink); padding-block: 4rem 3rem; font-size: .9rem; }
 .site-footer a { text-decoration: none; }

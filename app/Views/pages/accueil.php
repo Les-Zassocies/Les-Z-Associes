@@ -13,6 +13,30 @@
     <img class="rounded hero-image" src="<?= base_url($association->banniere) ?>" alt="<?= esc($association->banniereAlt, 'attr') ?>" width="1200" height="750" fetchpriority="high">
 </section>
 
+<section class="container section">
+    <div class="section-head">
+        <h2>Découvrez nos missions</h2>
+        <a class="btn btn-outline" href="<?= site_url('actions') ?>">Toutes nos missions ↗</a>
+    </div>
+
+    <?php if ($missions === []) : ?>
+        <p>Les missions seront bientôt présentées ici.</p>
+    <?php else : ?>
+        <div class="cards">
+            <?php foreach ($missions as $mission) : ?>
+                <article class="mission">
+                    <img src="<?= base_url($mission['image'] ?: 'assets/img/solidarite.jpg') ?>" alt="" loading="lazy">
+                    <div class="mission-body">
+                        <h3><?= esc($mission['titre']) ?></h3>
+                        <p><?= esc($mission['resume']) ?></p>
+                        <a href="<?= site_url('actions/' . $mission['id']) ?>">Découvrir la mission<span class="sr-only"> : <?= esc($mission['titre']) ?></span> ↗</a>
+                    </div>
+                </article>
+            <?php endforeach ?>
+        </div>
+    <?php endif ?>
+</section>
+
 <section class="band band-yellow">
     <div class="container band-row">
         <div>
