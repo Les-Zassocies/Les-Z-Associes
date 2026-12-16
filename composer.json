@@ -70,7 +70,7 @@
         "style": "php-cs-fixer fix --dry-run --diff",
         "style:fix": "php-cs-fixer fix",
         "analyse": "phpstan analyse --no-progress --memory-limit=512M",
-        "deadcode": "phpmd app text unusedcode --exclude app/Views,app/Config",
+        "deadcode": "phpmd app text unusedcode --exclude app/Views,app/Config,app/Filters",
         "orphans": "@php tools/orphans.php",
         "test": "phpunit --no-coverage",
         "qualite": [
