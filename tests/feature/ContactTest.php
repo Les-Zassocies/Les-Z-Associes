@@ -46,6 +46,30 @@ final class ContactTest extends CIUnitTestCase
         $page->assertSeeElement('input[name=' . csrf_token() . ']');
     }
 
+    public function testAfficheLesMemesCoordonneesQueLePiedDePage(): void
+    {
+        $association            = config('Association');
+        $association->email     = 'contact@example.org';
+        $association->telephone = '02 00 00 00 00';
+        $association->adresse   = '1 rue de l’Exemple, Le Havre';
+        $association->reseaux   = ['Instagram' => 'https://example.org/instagram'];
+
+        $html = (string) $this->get('contact')->response()->getBody();
+
+        // Une fois dans la page, une fois dans le pied de page
+        $this->assertSame(2, substr_count($html, '>contact@example.org</a>'));
+        $this->assertSame(2, substr_count($html, 'href="tel:0200000000"'));
+        $this->assertSame(2, substr_count($html, '>Instagram<'));
+        $this->assertStringContainsString('openstreetmap.org/search?query=1%20rue', $html);
+    }
+
+    public function testNAffichePasUneAdresseNonCommuniquee(): void
+    {
+        config('Association')->adresse = '';
+
+        $this->get('contact')->assertDontSee('Voir sur la carte');
+    }
+
     public function testConfirmeUneDemandeValide(): void
     {
         $reponse = $this->post('contact', $this->demande());

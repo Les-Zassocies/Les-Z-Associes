@@ -7,8 +7,55 @@
     <p class="lead">Une question, une idée ou envie de nous rejoindre ? Écrivez-nous.</p>
 </section>
 
-<section class="container section narrow" id="formulaire">
-    <div class="form-card">
+<section class="container section contact-page">
+    <div>
+        <h2>Nos contacts</h2>
+        <p>Échangeons sur vos questions et vos projets solidaires.</p>
+
+        <dl class="contact-details">
+            <dt class="eyebrow">E-mail</dt>
+            <dd>
+                <?php if ($association->email !== '') : ?>
+                    <a href="mailto:<?= esc($association->email, 'attr') ?>"><?= esc($association->email) ?></a>
+                <?php else : ?>
+                    À renseigner
+                <?php endif ?>
+            </dd>
+
+            <dt class="eyebrow">Téléphone</dt>
+            <dd>
+                <?php if ($association->telephone !== '') : ?>
+                    <a href="tel:<?= esc(str_replace(' ', '', $association->telephone), 'attr') ?>"><?= esc($association->telephone) ?></a>
+                <?php else : ?>
+                    À renseigner
+                <?php endif ?>
+            </dd>
+
+            <?php if ($association->adresse !== '') : ?>
+                <dt class="eyebrow">Adresse</dt>
+                <dd>
+                    <?= esc($association->adresse) ?><br>
+                    <?php // Simple lien : une carte intégrée transmettrait l'adresse IP des visiteurs à un tiers ?>
+                    <a href="https://www.openstreetmap.org/search?query=<?= rawurlencode($association->adresse) ?>" target="_blank" rel="noopener noreferrer">Voir sur la carte<span class="sr-only"> (nouvel onglet)</span></a>
+                </dd>
+            <?php endif ?>
+        </dl>
+
+        <h3 class="eyebrow">Réseaux sociaux</h3>
+        <ul class="contact-socials">
+            <?php foreach ($association->reseaux as $nom => $url) : ?>
+                <li>
+                    <?php if ($url !== '') : ?>
+                        <a href="<?= esc($url, 'attr') ?>" target="_blank" rel="noopener noreferrer"><?= esc($nom) ?><span class="sr-only"> (nouvel onglet)</span></a>
+                    <?php else : ?>
+                        <span><?= esc($nom) ?></span>
+                    <?php endif ?>
+                </li>
+            <?php endforeach ?>
+        </ul>
+    </div>
+
+    <div class="form-card" id="formulaire">
         <h2>Écrivez-nous</h2>
         <p>* Champs obligatoires</p>
 

@@ -58,6 +58,7 @@ class Contact extends BaseController
             'title'       => 'Contact',
             'description' => 'Contacter l’association Les Z’Associés, au Havre.',
             'objets'      => self::OBJETS,
+            'association' => config('Association'),
         ]);
     }
 
