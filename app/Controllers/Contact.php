@@ -4,69 +4,96 @@ namespace App\Controllers;
 
 use CodeIgniter\HTTP\RedirectResponse;
 use Config\Association;
-use Config\Services;
 
 /**
- * Formulaire de contact (KAN-33).
+ * Formulaire de contact (KAN-32) et envoi par e-mail (KAN-33).
  *
- * Les messages sont transmis par e-mail à l'association et ne sont ni stockés
- * ni consultables depuis l'administration (CDC §4.7, §9).
+ * Les messages sont transmis à l'association et ne sont ni stockés ni consultables
+ * depuis l'administration (cahier des charges, §4.7 et §9).
  */
 class Contact extends BaseController
 {
-    /** @var list<string> */
-    protected $helpers = ['url', 'form'];
+    /**
+     * Objets proposés : code envoyé par le formulaire => libellé affiché.
+     */
+    private const OBJETS = [
+        'information' => 'Information',
+        'benevolat'   => 'Devenir bénévole',
+        'partenariat' => 'Devenir partenaire',
+        'autre'       => 'Autre demande',
+    ];
 
     /**
-     * Affiche le formulaire de contact.
+     * Champs à confirmer avec l'association.
      */
+    private const REGLES = [
+        'prenom'  => 'required|max_length[100]',
+        'nom'     => 'required|max_length[100]',
+        'email'   => 'required|valid_email|max_length[254]',
+        'objet'   => 'required|in_list[information,benevolat,partenariat,autre]',
+        'message' => 'required|min_length[10]|max_length[2000]',
+    ];
+
+    private const MESSAGES_ERREUR = [
+        'prenom' => ['required' => 'Indiquez votre prénom.', 'max_length' => 'Le prénom est trop long.'],
+        'nom'    => ['required' => 'Indiquez votre nom.', 'max_length' => 'Le nom est trop long.'],
+        'email'  => [
+            'required'    => 'Indiquez votre adresse e-mail.',
+            'valid_email' => 'L’adresse e-mail n’est pas valide.',
+            'max_length'  => 'L’adresse e-mail est trop longue.',
+        ],
+        'objet'   => ['required' => 'Choisissez un objet.', 'in_list' => 'Choisissez un objet de la liste.'],
+        'message' => [
+            'required'   => 'Écrivez votre message.',
+            'min_length' => 'Votre message est trop court.',
+            'max_length' => 'Le message ne doit pas dépasser 2000 caractères.',
+        ],
+    ];
+
+    protected $helpers = ['url', 'form'];
+
     public function index(): string
     {
         return view('pages/contact', [
             'title'       => 'Contact',
             'description' => 'Contacter l’association Les Z’Associés, au Havre.',
+            'objets'      => self::OBJETS,
         ]);
     }
 
-    /**
-     * Valide la saisie puis transmet le message par e-mail à l'association.
-     */
     public function envoyer(): RedirectResponse
     {
-        $donnees = [];
-        foreach (['nom', 'email', 'sujet', 'message'] as $champ) {
+        $demande = [];
+
+        foreach (array_keys(self::REGLES) as $champ) {
             $valeur          = $this->request->getPost($champ);
-            $donnees[$champ] = is_string($valeur) ? trim($valeur) : '';
+            $demande[$champ] = is_string($valeur) ? trim($valeur) : '';
         }
 
-        $regles = [
-            'nom'     => 'required|min_length[2]|max_length[100]',
-            'email'   => 'required|valid_email|max_length[254]',
-            'sujet'   => 'permit_empty|max_length[150]',
-            'message' => 'required|min_length[10]|max_length[2000]',
-        ];
-        $messages = [
-            'nom'     => [
-                'required'   => 'Merci d’indiquer votre nom.',
-                'min_length' => 'Le nom est trop court.',
-            ],
-            'email'   => [
-                'required'    => 'Merci d’indiquer votre adresse e-mail.',
-                'valid_email' => 'Cette adresse e-mail n’est pas valide.',
-            ],
-            'message' => [
-                'required'   => 'Merci d’écrire votre message.',
-                'min_length' => 'Votre message est trop court.',
-            ],
-        ];
+        if (! $this->validateData($demande, self::REGLES, self::MESSAGES_ERREUR)) {
+            // Réaffiche la saisie nettoyée : un champ envoyé en tableau ferait échouer la vue
+            $this->request->setGlobal('post', $demande);
 
-        $validation = Services::validation();
-        if (! $validation->setRules($regles, $messages)->run($donnees)) {
+            return redirect()->to(site_url('contact'))->withInput()->with('erreurs', $this->validator->getErrors());
+        }
+
+        if (! $this->transmettre($demande)) {
             return redirect()->to(site_url('contact'))
                 ->withInput()
-                ->with('erreurs', $validation->getErrors());
+                ->with('erreurs', ['general' => 'L’envoi a échoué. Merci de réessayer plus tard ou de nous contacter directement.']);
         }
 
+        return redirect()->to(site_url('contact'))
+            ->with('succes', 'Votre message a bien été envoyé. L’association vous répondra dès que possible.');
+    }
+
+    /**
+     * Envoie le message à l'association. La cause d'un échec est consignée dans les journaux.
+     *
+     * @param array<string, string> $demande saisie validée
+     */
+    private function transmettre(array $demande): bool
+    {
         $destinataire = config(Association::class)->email;
         if ($destinataire === '') {
             $destinataire = (string) env('contact.destinataire', '');
@@ -75,31 +102,28 @@ class Contact extends BaseController
         if ($destinataire === '') {
             log_message('error', 'Contact : aucune adresse de destination configurée (Config\\Association::$email ou contact.destinataire).');
 
-            return redirect()->to(site_url('contact'))
-                ->withInput()
-                ->with('erreurs', ['general' => 'Le formulaire de contact est momentanément indisponible. Merci de réessayer plus tard.']);
+            return false;
         }
 
-        $email = Services::email();
+        $nomComplet = $demande['prenom'] . ' ' . $demande['nom'];
+
+        $email = service('email');
         $email->setFrom($destinataire, 'Formulaire de contact – Les Z’Associés');
-        $email->setReplyTo($donnees['email'], $donnees['nom']);
+        $email->setReplyTo($demande['email'], $nomComplet);
         $email->setTo($destinataire);
-        $email->setSubject($donnees['sujet'] !== '' ? $donnees['sujet'] : 'Nouveau message depuis le site');
+        $email->setSubject('Contact : ' . self::OBJETS[$demande['objet']]);
         $email->setMessage(
-            'Nom : ' . $donnees['nom'] . "\n"
-            . 'E-mail : ' . $donnees['email'] . "\n\n"
-            . "Message :\n" . $donnees['message']
+            'Nom : ' . $nomComplet . "\n"
+            . 'E-mail : ' . $demande['email'] . "\n\n"
+            . "Message :\n" . $demande['message']
         );
 
         if (! $email->send()) {
             log_message('error', 'Contact : échec de l’envoi de l’e-mail. {debug}', ['debug' => $email->printDebugger(['headers'])]);
 
-            return redirect()->to(site_url('contact'))
-                ->withInput()
-                ->with('erreurs', ['general' => 'L’envoi a échoué. Merci de réessayer plus tard ou de nous contacter directement.']);
+            return false;
         }
 
-        return redirect()->to(site_url('contact'))
-            ->with('succes', 'Votre message a bien été envoyé. L’association vous répondra dès que possible.');
+        return true;
     }
 }

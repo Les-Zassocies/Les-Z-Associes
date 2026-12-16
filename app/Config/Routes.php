@@ -10,11 +10,7 @@ $routes->get('actions', 'Mission::index');
 $routes->get('actions/([0-9]{1,9})', 'Mission::detail/$1');
 $routes->get('actualites', 'Actualite::index');
 
-// Pages légales / RGPD (KAN-45)
-$routes->get('mentions-legales', 'Legal::mentions');
-$routes->get('confidentialite', 'Legal::confidentialite');
-
-// Contact : messages transmis par e-mail, non stockés (KAN-33)
+// Contact : formulaire (KAN-32), messages transmis par e-mail et non stockés (KAN-33)
 $routes->group('contact', ['filter' => 'csrf'], static function (RouteCollection $routes): void {
     $routes->get('', 'Contact::index');
     $routes->post('', 'Contact::envoyer');
@@ -85,3 +81,7 @@ $routes->group('admin', ['filter' => 'csrf'], static function (RouteCollection $
         $routes->get('newsletter/export', 'Admin\Newsletter::exporter');
     });
 });
+
+// Pages légales / RGPD (KAN-45)
+$routes->get('mentions-legales', 'Legal::mentions');
+$routes->get('confidentialite', 'Legal::confidentialite');
