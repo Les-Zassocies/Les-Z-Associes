@@ -1,5 +1,6 @@
 <?php
 
+use Config\Association;
 use CodeIgniter\Security\Exceptions\SecurityException;
 use CodeIgniter\Test\CIUnitTestCase;
 use CodeIgniter\Test\FeatureTestTrait;
@@ -10,6 +11,14 @@ use CodeIgniter\Test\FeatureTestTrait;
 final class ContactTest extends CIUnitTestCase
 {
     use FeatureTestTrait;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // CIUnitTestCase remplace le service e-mail : aucun message ne part réellement
+        config(Association::class)->email = 'asso@example.org';
+    }
 
     /**
      * @param array<string, mixed> $champs remplace les valeurs par défaut
@@ -44,6 +53,16 @@ final class ContactTest extends CIUnitTestCase
         $reponse->assertRedirectTo(site_url('contact'));
         $reponse->assertSessionHas('succes');
         $reponse->assertSessionMissing('erreurs');
+        $this->assertSame('Contact : Information', service('email')->archive['subject']);
+    }
+
+    public function testSignaleUneErreurSansDestinataire(): void
+    {
+        config(Association::class)->email = '';
+
+        $this->post('contact', $this->demande())->assertSessionMissing('succes');
+
+        $this->assertArrayHasKey('general', session('erreurs'));
     }
 
     public function testRefuseChaqueChampInvalide(): void

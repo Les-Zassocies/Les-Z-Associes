@@ -10,7 +10,7 @@ $routes->get('actions', 'Mission::index');
 $routes->get('actions/([0-9]{1,9})', 'Mission::detail/$1');
 $routes->get('actualites', 'Actualite::index');
 
-// Contact (KAN-32)
+// Contact : formulaire (KAN-32), messages transmis par e-mail et non stockés (KAN-33)
 $routes->group('contact', ['filter' => 'csrf'], static function (RouteCollection $routes): void {
     $routes->get('', 'Contact::index');
     $routes->post('', 'Contact::envoyer');
@@ -60,6 +60,20 @@ $routes->group('admin', ['filter' => 'csrf'], static function (RouteCollection $
         $routes->get('missions/([0-9]{1,9})/photos', 'Admin\MissionPhoto::gerer/$1');
         $routes->post('missions/([0-9]{1,9})/photos', 'Admin\MissionPhoto::televerser/$1');
         $routes->post('missions/([0-9]{1,9})/photos/([0-9]{1,9})/supprimer', 'Admin\MissionPhoto::supprimer/$1/$2');
+
+        // CRUD des événements (KAN-38). Mutations en POST uniquement.
+        $routes->get('evenements', 'Admin\Evenement::index');
+        $routes->get('evenements/ajouter', 'Admin\Evenement::ajouter');
+        $routes->post('evenements/ajouter', 'Admin\Evenement::creer');
+        $routes->get('evenements/([0-9]{1,9})/modifier', 'Admin\Evenement::modifier/$1');
+        $routes->post('evenements/([0-9]{1,9})/modifier', 'Admin\Evenement::mettreAJour/$1');
+        $routes->get('evenements/([0-9]{1,9})/supprimer', 'Admin\Evenement::confirmerSuppression/$1');
+        $routes->post('evenements/([0-9]{1,9})/supprimer', 'Admin\Evenement::supprimer/$1');
+
+        // Édition des textes du site (KAN-38). Modification en POST.
+        $routes->get('textes', 'Admin\Contenu::index');
+        $routes->get('textes/([0-9]{1,9})/modifier', 'Admin\Contenu::modifier/$1');
+        $routes->post('textes/([0-9]{1,9})/modifier', 'Admin\Contenu::mettreAJour/$1');
 
         $routes->get('adhesions', 'Admin\Adhesion::index');
         $routes->get('adhesions/export', 'Admin\Adhesion::exporter');

@@ -249,3 +249,62 @@ body.admin {
     border-radius: 4px;
     margin-bottom: 0.5rem;
 }
+
+/* Accessibilité : texte réservé aux lecteurs d'écran. */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Partage des actualités depuis l'admin (KAN-39). */
+.admin-partage {
+    display: inline-block;
+    position: relative;
+}
+
+.admin-partage > summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+.admin-partage > summary::-webkit-details-marker {
+    display: none;
+}
+
+.admin-partage-liste {
+    position: absolute;
+    right: 0;
+    z-index: 10;
+    margin: 0.25rem 0 0;
+    padding: 0.25rem;
+    list-style: none;
+    background: #1a1a1a;
+    border: 1px solid #ffd400;
+    border-radius: 4px;
+    min-width: 8rem;
+}
+
+.admin-partage-liste li {
+    margin: 0;
+}
+
+.admin-partage-liste a {
+    display: block;
+    padding: 0.35rem 0.6rem;
+    color: #ffd400;
+    text-decoration: none;
+    border-radius: 3px;
+}
+
+.admin-partage-liste a:hover,
+.admin-partage-liste a:focus {
+    background: #ffd400;
+    color: #111;
+}

@@ -14,10 +14,15 @@
             <h2>Photos des missions</h2>
             <p>Téléverser et retirer les photos de chaque mission.</p>
         </a>
+        <a class="admin-carte" href="<?= site_url('admin/evenements') ?>">
+            <h2>Événements</h2>
+            <p>Créer, modifier et supprimer les événements de l’association.</p>
+        </a>
+        <a class="admin-carte" href="<?= site_url('admin/textes') ?>">
+            <h2>Textes du site</h2>
+            <p>Modifier les textes des pages publiques.</p>
+        </a>
     </div>
-
-    <p>Les autres rubriques de gestion (photos des missions, textes et
-       événements) seront accessibles depuis cet espace.</p>
 
     <ul>
         <li><a href="<?= site_url('admin/adhesions') ?>">Demandes d’adhésion</a></li>
