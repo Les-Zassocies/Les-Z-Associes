@@ -15,6 +15,7 @@
                 <a class="admin-lien" href="<?= site_url('admin') ?>">Tableau de bord</a>
                 <a class="admin-lien" href="<?= site_url('admin/actualites') ?>">Actualités</a>
                 <a class="admin-lien" href="<?= site_url('admin/missions') ?>">Photos missions</a>
+                <a class="admin-lien" href="<?= site_url('admin/evenements') ?>">Événements</a>
                 <a class="admin-lien" href="<?= site_url('admin/textes') ?>">Textes</a>
                 <span class="admin-utilisateur"><?= esc(session()->get('nom')) ?></span>
                 <a class="admin-bouton" href="<?= site_url('admin/deconnexion') ?>">Déconnexion</a>
