@@ -5,7 +5,7 @@ namespace Config;
 use CodeIgniter\Config\BaseConfig;
 
 /**
- * Informations et textes propres à l'association (KAN-18, KAN-23).
+ * Informations et textes propres à l'association (KAN-18, KAN-23, KAN-24).
  *
  * Emplacement unique : modifier ce fichier suffit à mettre la page à jour.
  * À relier à l'espace d'administration avec KAN-38.
@@ -49,6 +49,8 @@ class Association extends BaseConfig
         ['titre' => 'Sensibiliser', 'texte' => 'Informer le public et faire connaître nos missions.'],
         ['titre' => 'Rassembler', 'texte' => 'Réunir bénévoles, donateurs et partenaires autour de nos projets.'],
     ];
+
+    public string $introductionMembres = 'Les personnes qui font vivre l’association au quotidien.';
 
     public string $introductionRemerciements = 'Merci aux bénévoles, aux partenaires et à tous nos soutiens.';
 
