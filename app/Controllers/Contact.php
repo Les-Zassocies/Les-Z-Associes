@@ -67,8 +67,7 @@ class Contact extends BaseController
                 ->with('erreurs', $validation->getErrors());
         }
 
-        $association  = config(Association::class);
-        $destinataire = $association instanceof Association ? $association->email : '';
+        $destinataire = config(Association::class)->email;
         if ($destinataire === '') {
             $destinataire = (string) env('contact.destinataire', '');
         }
