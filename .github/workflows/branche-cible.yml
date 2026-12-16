@@ -1,0 +1,30 @@
+name: Branche cible
+
+# Pas de filtre "branches" : la vérification doit aussi tourner quand la cible est mauvaise.
+# "edited" la relance quand on change la branche cible d'une PR.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
+
+permissions: {}
+
+jobs:
+  branche-cible:
+    name: La PR vise develop
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vérifier la branche cible
+        # Les noms de branches passent par des variables, jamais directement dans le script
+        env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+          MEME_DEPOT: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          if [ "$BASE" = "develop" ]; then
+            echo "OK : la PR vise develop."
+          elif [ "$BASE" = "main" ] && [ "$HEAD" = "develop" ] && [ "$MEME_DEPOT" = "true" ]; then
+            echo "OK : PR de release develop -> main."
+          else
+            echo "::error::La PR de '$HEAD' doit viser develop, pas '$BASE' (seule develop peut viser main)."
+            exit 1
+          fi

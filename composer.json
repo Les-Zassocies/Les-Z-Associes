@@ -23,6 +23,8 @@
         "kint-php/kint": "^6.1",
         "mikey179/vfsstream": "^1.6.12",
         "nexusphp/cs-config": "^3.6",
+        "phpmd/phpmd": "^2.15",
+        "phpstan/phpstan": "^2.1",
         "phpunit/phpunit": "^10.5.16 || ^11.2",
         "predis/predis": "^3.0"
     },
@@ -64,6 +66,20 @@
         "sort-packages": true
     },
     "scripts": {
-        "test": "phpunit"
+        "lint": "find app public tests tools -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null",
+        "style": "php-cs-fixer fix --dry-run --diff",
+        "style:fix": "php-cs-fixer fix",
+        "analyse": "phpstan analyse --no-progress --memory-limit=512M",
+        "deadcode": "phpmd app text unusedcode --exclude app/Views,app/Config",
+        "orphans": "@php tools/orphans.php",
+        "test": "phpunit --no-coverage",
+        "qualite": [
+            "@lint",
+            "@style",
+            "@analyse",
+            "@deadcode",
+            "@orphans",
+            "@test"
+        ]
     }
 }
