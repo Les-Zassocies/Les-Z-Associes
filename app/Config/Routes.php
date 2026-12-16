@@ -10,7 +10,7 @@ $routes->get('actions', 'Mission::index');
 $routes->get('actions/([0-9]{1,9})', 'Mission::detail/$1');
 $routes->get('actualites', 'Actualite::index');
 
-// Contact : messages transmis par e-mail, non stockés (KAN-33). Protection CSRF assurée globalement (KAN-44).
+// Contact : formulaire (KAN-32), messages transmis par e-mail et non stockés (KAN-33). CSRF global (KAN-44).
 $routes->group('contact', static function (RouteCollection $routes): void {
     $routes->get('', 'Contact::index');
     $routes->post('', 'Contact::envoyer');
