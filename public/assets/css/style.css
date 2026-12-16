@@ -217,6 +217,10 @@ h2 { font-size: var(--title-2); }
 .event h3 a::after { content: ""; position: absolute; inset: 0; }
 .event:focus-within { outline: 3px solid var(--ink); outline-offset: -3px; }
 .carrousel-fixe .carrousel-fil { justify-content: center; }
+.carrousel-fil .mission { position: relative; flex: 0 0 min(85%, 360px); }
+/* Rend toute la carte cliquable */
+.carrousel-fil .mission a::after { content: ""; position: absolute; inset: 0; }
+.carrousel-fil .mission:focus-within { outline: 3px solid var(--ink); outline-offset: -3px; }
 .carrousel-fleche {
     position: absolute;
     top: 50%;

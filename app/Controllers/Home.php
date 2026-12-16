@@ -16,7 +16,7 @@ class Home extends BaseController
         return view('pages/accueil', [
             'title'       => 'Accueil',
             'description' => 'Les Z’Associés, association humanitaire au Havre.',
-            'missions'    => $this->lire(static fn (): array => model(MissionModel::class)->phares()),
+            'missions'    => $this->lire(static fn (): array => model(MissionModel::class)->phares(8)),
             'actualites'  => $this->lire(static fn (): array => model(ActualiteModel::class)->dernieres()),
         ]);
     }

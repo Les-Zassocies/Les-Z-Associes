@@ -1,11 +1,11 @@
-// Fil d'événements : défilement lent en boucle, flèches et bouton pause.
+// Carrousel (événements, missions) : défilement lent en boucle, flèches et bouton pause.
 // Sans JavaScript, le fil reste une bande que l'on fait défiler à la main.
 document.querySelectorAll('[data-carrousel]').forEach((carrousel) => {
     const fil = carrousel.querySelector('.carrousel-fil');
     const originaux = [...fil.children];
 
     if (originaux.length < 2) {
-        return; // un seul événement : il reste fixe
+        return; // une seule carte : elle reste fixe
     }
 
     const VITESSE = 40; // pixels par seconde
@@ -36,7 +36,7 @@ document.querySelectorAll('[data-carrousel]').forEach((carrousel) => {
         fil.scrollLeft = x;
     };
 
-    // Démarre sur le prochain événement : la flèche gauche montre celui qui vient de passer
+    // Événements : démarre sur le prochain, la flèche gauche montre celui qui vient de passer
     const depart = Math.max(0, originaux.findIndex((item) => item.dataset.aVenir === '1'));
     placer(originaux[depart].offsetLeft - originaux[0].offsetLeft);
 
