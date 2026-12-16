@@ -51,6 +51,16 @@
 # database.tests.port = 3306
 
 #--------------------------------------------------------------------
+# ADMINISTRATION (KAN-35)
+#--------------------------------------------------------------------
+# Compte admin par défaut créé par le seeder AdminSeeder.
+# À définir dans votre .env local. NE JAMAIS committer de vrai mot de passe.
+# Si admin.default.password est vide, le seeder n'insère aucun compte.
+
+# admin.default.identifiant = admin
+# admin.default.password =
+
+#--------------------------------------------------------------------
 # ENCRYPTION
 #--------------------------------------------------------------------
 
