@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Libraries\CalendrierMensuel;
+use App\Models\ActualiteModel;
 use App\Models\EvenementModel;
 use DateTimeImmutable;
 use DateTimeZone;
@@ -13,13 +14,14 @@ use DateTimeZone;
 class Actualite extends BaseController
 {
     /**
-     * Affiche les événements à la une et le calendrier du mois. La liste des actualités sera ajoutée avec KAN-30.
+     * Affiche les événements à la une et le calendrier du mois, puis la liste des actualités.
      */
     public function index(): string
     {
         $aujourdhui     = new DateTimeImmutable('today', new DateTimeZone('Europe/Paris'));
         $calendrier     = new CalendrierMensuel($this->request->getGet('mois'), $aujourdhui);
         $evenementModel = new EvenementModel();
+        $actualiteModel = new ActualiteModel();
 
         return view('pages/actualites', [
             'title'          => 'Actualités et événements',
@@ -30,6 +32,8 @@ class Actualite extends BaseController
                 $calendrier->premierJour->format('Y-m-d'),
                 $calendrier->dernierJour->format('Y-m-d'),
             ),
+            'actualites' => $actualiteModel->paginerPubliees(),
+            'pager'      => $actualiteModel->pager,
         ]);
     }
 }
