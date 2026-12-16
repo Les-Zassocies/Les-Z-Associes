@@ -16,8 +16,7 @@ $colonnes = [
         'evenements' => 'Nos événements',
     ],
 ];
-// TODO : renseigner les adresses des comptes de l'association
-$reseaux = ['Instagram' => '#', 'Facebook' => '#', 'TikTok' => '#', 'Snapchat' => '#'];
+$association = config('Association');
 ?>
 <footer class="site-footer">
     <div class="container">
@@ -36,10 +35,30 @@ $reseaux = ['Instagram' => '#', 'Facebook' => '#', 'TikTok' => '#', 'Snapchat' =
             <?php endforeach ?>
         </div>
 
+        <address class="contact">
+            <?php if ($association->email !== '') : ?>
+                <a href="mailto:<?= esc($association->email, 'attr') ?>"><?= esc($association->email) ?></a>
+            <?php else : ?>
+                <span>E-mail à renseigner</span>
+            <?php endif ?>
+            <?php if ($association->telephone !== '') : ?>
+                <a href="tel:<?= esc(str_replace(' ', '', $association->telephone), 'attr') ?>"><?= esc($association->telephone) ?></a>
+            <?php else : ?>
+                <span>Téléphone à renseigner</span>
+            <?php endif ?>
+            <span><?= esc($association->adresse) ?></span>
+        </address>
+
         <h2 class="footer-title">Suivez-nous</h2>
         <ul class="socials">
-            <?php foreach ($reseaux as $nom => $url) : ?>
-                <li><a href="<?= esc($url, 'attr') ?>"><?= esc($nom) ?> ↗</a></li>
+            <?php foreach ($association->reseaux as $nom => $url) : ?>
+                <li>
+                    <?php if ($url !== '') : ?>
+                        <a href="<?= esc($url, 'attr') ?>" target="_blank" rel="noopener noreferrer"><?= esc($nom) ?> ↗<span class="sr-only"> (nouvel onglet)</span></a>
+                    <?php else : ?>
+                        <span><?= esc($nom) ?></span>
+                    <?php endif ?>
+                </li>
             <?php endforeach ?>
         </ul>
 

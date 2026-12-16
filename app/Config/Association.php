@@ -5,7 +5,7 @@ namespace Config;
 use CodeIgniter\Config\BaseConfig;
 
 /**
- * Textes de la page de présentation de l'association (KAN-23).
+ * Informations et textes propres à l'association (KAN-18, KAN-23).
  *
  * Emplacement unique : modifier ce fichier suffit à mettre la page à jour.
  * À relier à l'espace d'administration avec KAN-38.
@@ -62,4 +62,19 @@ class Association extends BaseConfig
     ];
 
     public string $titreActions = 'Nos valeurs prennent vie sur le terrain.';
+
+    // TODO : renseigner les coordonnées et les comptes de l'association. Une valeur vide n'est pas affichée en lien.
+    public string $email = '';
+
+    public string $telephone = '';
+
+    public string $adresse = 'Le Havre';
+
+    /** @var array<string, string> Nom du réseau => adresse du profil */
+    public array $reseaux = ['Instagram' => '', 'Facebook' => '', 'TikTok' => '', 'Snapchat' => ''];
+
+    /** Photo de la bannière d'accueil (chemin dans public/) : remplacer le fichier ou changer le chemin. */
+    public string $banniere = 'assets/img/banniere.jpg';
+
+    public string $banniereAlt = 'Des mains réunies en signe de solidarité';
 }
