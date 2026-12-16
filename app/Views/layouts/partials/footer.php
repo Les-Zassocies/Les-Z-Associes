@@ -14,6 +14,7 @@ $colonnes = [
         'contact'    => 'Nous contacter',
         'connexion'  => 'Espace adhérent',
         'evenements' => 'Nos événements',
+        'newsletter' => 'Newsletter',
     ],
 ];
 $association = config('Association');

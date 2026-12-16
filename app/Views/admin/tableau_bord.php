@@ -9,6 +9,7 @@
 
     <ul>
         <li><a href="<?= site_url('admin/adhesions') ?>">Demandes d’adhésion</a></li>
+        <li><a href="<?= site_url('admin/newsletter') ?>">Inscrits à la newsletter</a></li>
     </ul>
 </section>
 <?= $this->endSection() ?>
