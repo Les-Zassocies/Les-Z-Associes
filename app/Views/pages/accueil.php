@@ -1,16 +1,16 @@
 <?= $this->extend('layouts/main') ?>
 
 <?= $this->section('content') ?>
+<?php $association = config('Association'); ?>
 <section class="container section hero">
     <div>
         <h1>La solidarité,<br>c’est nous.<br>C’est vous.</h1>
         <p class="lead">Les Z’Associés rassemblent celles et ceux qui veulent agir.</p>
         <div class="actions">
             <a class="btn btn-primary" href="<?= site_url('actions') ?>">Découvrir nos actions ↗</a>
-            <a class="btn btn-outline" href="<?= site_url('benevole') ?>">Devenir bénévole</a>
         </div>
     </div>
-    <img class="rounded hero-image" src="<?= base_url('assets/img/solidarite.jpg') ?>" alt="Des mains réunies en signe de solidarité">
+    <img class="rounded hero-image" src="<?= base_url($association->banniere) ?>" alt="<?= esc($association->banniereAlt, 'attr') ?>" width="1200" height="750" fetchpriority="high">
 </section>
 
 <section class="band band-yellow">
