@@ -9,6 +9,20 @@ $routes->get('actions', 'Mission::index');
 // 9 chiffres au plus : reste dans les limites d'un identifiant en base
 $routes->get('actions/([0-9]{1,9})', 'Mission::detail/$1');
 
+// Adhésion en ligne (KAN-53)
+$routes->group('adherer', ['filter' => 'csrf'], static function (RouteCollection $routes): void {
+    $routes->get('', 'Adhesion::index');
+    $routes->post('', 'Adhesion::envoyer');
+});
+
+// Newsletter (KAN-56)
+$routes->group('newsletter', ['filter' => 'csrf'], static function (RouteCollection $routes): void {
+    $routes->get('', 'Newsletter::index');
+    $routes->post('', 'Newsletter::inscrire');
+    $routes->get('desinscription', 'Newsletter::pageDesinscription');
+    $routes->post('desinscription', 'Newsletter::desinscrire');
+});
+
 /*
  * Espace d'administration (KAN-35).
  * Les routes de connexion sont publiques ; le reste de l'espace est protégé
@@ -33,5 +47,10 @@ $routes->group('admin', ['filter' => 'csrf'], static function (RouteCollection $
         $routes->post('actualites/([0-9]{1,9})/modifier', 'Admin\Actualite::mettreAJour/$1');
         $routes->get('actualites/([0-9]{1,9})/supprimer', 'Admin\Actualite::confirmerSuppression/$1');
         $routes->post('actualites/([0-9]{1,9})/supprimer', 'Admin\Actualite::supprimer/$1');
+
+        $routes->get('adhesions', 'Admin\Adhesion::index');
+        $routes->get('adhesions/export', 'Admin\Adhesion::exporter');
+        $routes->get('newsletter', 'Admin\Newsletter::index');
+        $routes->get('newsletter/export', 'Admin\Newsletter::exporter');
     });
 });

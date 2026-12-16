@@ -221,3 +221,6 @@ body.admin {
     margin: 0;
     color: #555;
 }
+
+/* Listes de consultation : défilement sur petit écran */
+.admin-table-defilante { overflow-x: auto; }
