@@ -148,6 +148,12 @@ h2 { font-size: var(--title-2); }
 .values { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.3rem; }
 .values h3 { margin-bottom: .25rem; }
 .values p { margin: 0; color: var(--muted); }
+.members { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 1.3rem; }
+.member { display: flex; align-items: center; gap: 1rem; padding: 1.5rem; border-radius: var(--radius); background: var(--surface); }
+.member > div { min-width: 0; overflow-wrap: anywhere; }
+.member h3 { margin-bottom: .25rem; }
+.member p { margin: 0; color: var(--muted); }
+.member-photo { display: grid; place-items: center; flex: none; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: var(--yellow); color: var(--black); font-size: 1.3rem; font-weight: 700; }
 
 .section-head {
     display: flex;
