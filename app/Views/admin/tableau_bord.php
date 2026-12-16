@@ -6,5 +6,9 @@
     <p>Bienvenue, <?= esc(session()->get('nom')) ?>.</p>
     <p>Les rubriques de gestion (actualités, photos des missions, textes et
        événements) seront accessibles depuis cet espace.</p>
+
+    <ul>
+        <li><a href="<?= site_url('admin/adhesions') ?>">Demandes d’adhésion</a></li>
+    </ul>
 </section>
 <?= $this->endSection() ?>

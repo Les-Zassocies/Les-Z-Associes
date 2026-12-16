@@ -215,3 +215,25 @@ h2 { font-size: var(--title-2); }
     .logo { gap: .4rem; padding-inline: .5rem; font-size: 1.15rem; }
     .footer-top { gap: var(--space-m); }
 }
+
+/* Formulaires */
+.narrow { max-width: 720px; }
+.form { display: grid; gap: .4rem; }
+.form label { font-weight: 600; margin-top: .6rem; }
+.form input:not([type="checkbox"]), .form textarea {
+    width: 100%;
+    padding: .7rem .85rem;
+    border: 1px solid var(--muted);
+    border-radius: var(--radius-btn);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+}
+.form .checkbox { display: flex; gap: .6rem; align-items: flex-start; font-weight: 400; }
+.form .checkbox input { margin-top: .35rem; }
+.form .btn { justify-self: start; margin-top: var(--space-s); }
+.alert { padding: var(--space-s) var(--space-m); border-radius: var(--radius-btn); border: 2px solid; background: var(--surface); }
+.alert p { margin: 0; }
+.alert ul { list-style: disc; padding-left: 1.2rem; }
+.alert-success { border-color: light-dark(#2f6b2f, #8fd08f); }
+.alert-error { border-color: light-dark(#a3261b, #ff9a8f); }
