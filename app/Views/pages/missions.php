@@ -21,7 +21,7 @@
         <div class="missions">
             <?php foreach ($missions as $mission) : ?>
                 <article class="mission-card">
-                    <img src="<?= base_url('assets/img/' . esc($mission['image'] ?? 'solidarite.jpg', 'url')) ?>" alt="">
+                    <img src="<?= base_url($mission['image'] ?: 'assets/img/solidarite.jpg') ?>" alt="">
                     <div class="mission-body">
                         <p class="eyebrow"><?= esc($categories[$mission['categorie']]['nomComplet'] ?? $mission['categorie']) ?></p>
                         <h2><a href="<?= site_url('actions/' . $mission['id']) ?>"><?= esc($mission['titre']) ?></a></h2>

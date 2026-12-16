@@ -21,22 +21,25 @@ class MissionSeeder extends Seeder
 
         $missionModel->insertBatch([
             [
-                'titre'     => 'Faire grandir la solidarité',
-                'categorie' => 'mobilisation',
-                'resume'    => 'Réunir bénévoles et partenaires autour d’actions communes.',
-                'image'     => 'solidarite.jpg',
+                'titre'         => 'Faire grandir la solidarité',
+                'categorie'     => 'mobilisation',
+                'resume'        => 'Réunir bénévoles et partenaires autour d’actions communes.',
+                'image'         => 'assets/img/solidarite.jpg',
+                'mise_en_avant' => true,
             ],
             [
-                'titre'     => 'Être là, tout simplement',
-                'categorie' => 'entraide',
-                'resume'    => 'Aller à la rencontre des autres et les écouter.',
-                'image'     => 'solidarite.jpg',
+                'titre'         => 'Être là, tout simplement',
+                'categorie'     => 'entraide',
+                'resume'        => 'Aller à la rencontre des autres et les écouter.',
+                'image'         => 'assets/img/solidarite.jpg',
+                'mise_en_avant' => true,
             ],
             [
-                'titre'     => 'Collecter pour mieux partager',
-                'categorie' => 'collectes',
-                'resume'    => 'Alimentation, produits essentiels : se mobiliser pour les autres.',
-                'image'     => 'solidarite.jpg',
+                'titre'         => 'Collecter pour mieux partager',
+                'categorie'     => 'collectes',
+                'resume'        => 'Alimentation, produits essentiels : se mobiliser pour les autres.',
+                'image'         => 'assets/img/solidarite.jpg',
+                'mise_en_avant' => true,
             ],
         ]);
     }

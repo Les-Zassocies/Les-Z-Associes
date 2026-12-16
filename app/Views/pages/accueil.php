@@ -1,6 +1,7 @@
 <?= $this->extend('layouts/main') ?>
 
 <?= $this->section('content') ?>
+<?php $association = config('Association'); ?>
 <section class="container section hero">
     <div>
         <h1>La solidarité,<br>c’est nous.<br>C’est vous.</h1>
@@ -10,7 +11,54 @@
             <a class="btn btn-outline" href="<?= site_url('benevole') ?>">Devenir bénévole</a>
         </div>
     </div>
-    <img class="rounded hero-image" src="<?= base_url('assets/img/solidarite.jpg') ?>" alt="Des mains réunies en signe de solidarité">
+    <img class="rounded hero-image" src="<?= base_url($association->banniere) ?>" alt="<?= esc($association->banniereAlt, 'attr') ?>" width="1200" height="750" fetchpriority="high">
+</section>
+
+<section class="container section">
+    <div class="section-head">
+        <h2>Découvrez nos missions</h2>
+        <a class="btn btn-outline" href="<?= site_url('actions') ?>">Toutes nos missions ↗</a>
+    </div>
+
+    <?php if ($missions === []) : ?>
+        <p>Les missions seront bientôt présentées ici.</p>
+    <?php else : ?>
+        <div class="cards">
+            <?php foreach ($missions as $mission) : ?>
+                <article class="mission">
+                    <img src="<?= base_url($mission['image'] ?: 'assets/img/solidarite.jpg') ?>" alt="" loading="lazy">
+                    <div class="mission-body">
+                        <h3><?= esc($mission['titre']) ?></h3>
+                        <p><?= esc($mission['resume']) ?></p>
+                        <a href="<?= site_url('actions/' . $mission['id']) ?>">Découvrir la mission<span class="sr-only"> : <?= esc($mission['titre']) ?></span> ↗</a>
+                    </div>
+                </article>
+            <?php endforeach ?>
+        </div>
+    <?php endif ?>
+</section>
+
+<section class="container section">
+    <div class="section-head">
+        <h2>Nos actualités</h2>
+        <a href="<?= site_url('actualites') ?>">Toutes les actualités ↗</a>
+    </div>
+
+    <?php if ($actualites === []) : ?>
+        <p>Aucune actualité pour le moment.</p>
+    <?php else : ?>
+        <ul class="news">
+            <?php foreach ($actualites as $actualite) : ?>
+                <li>
+                    <time datetime="<?= esc($actualite['date_publication'], 'attr') ?>">
+                        <?= esc(\CodeIgniter\I18n\Time::parse($actualite['date_publication'], null, 'fr_FR')->toLocalizedString('d MMMM yyyy')) ?>
+                    </time>
+                    <h3><a href="<?= site_url('actualites') ?>"><?= esc($actualite['titre']) ?></a></h3>
+                    <p><?= esc($actualite['extrait']) ?></p>
+                </li>
+            <?php endforeach ?>
+        </ul>
+    <?php endif ?>
 </section>
 
 <section class="band band-yellow">
@@ -19,7 +67,10 @@
             <h2>Rejoignez l’association</h2>
             <p>Un peu de temps, une idée ou un don : votre aide compte.</p>
         </div>
-        <a class="btn btn-dark" href="<?= site_url('benevole') ?>">Je deviens bénévole ↗</a>
+        <div class="actions">
+            <a class="btn btn-dark" href="<?= site_url('don') ?>">Faire un don ↗</a>
+            <a class="btn btn-dark" href="<?= site_url('benevole') ?>">Devenir bénévole ↗</a>
+        </div>
     </div>
 </section>
 <?= $this->endSection() ?>
