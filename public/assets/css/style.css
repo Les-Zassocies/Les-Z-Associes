@@ -193,12 +193,40 @@ h2 { font-size: var(--title-2); }
 .empty { padding: 2rem; border-radius: var(--radius); background: var(--surface); }
 
 /* Page des actualités et événements */
-.events { display: grid; grid-template-columns: 4fr 3fr; gap: var(--space-l); align-items: start; }
-.event-list { display: grid; gap: 1.3rem; }
-.event, .calendar { padding: 1.5rem; border-radius: var(--radius); background: var(--surface); }
-.event time { font-size: .9rem; font-weight: 600; }
-.event h3 { margin: .25rem 0; font-size: 1.5rem; }
+.calendar { max-width: 640px; margin-inline: auto; padding: 1.5rem; border-radius: var(--radius); background: var(--surface); }
+
+/* Fil d'événements */
+.carrousel-cadre { position: relative; }
+.carrousel-fil { position: relative; display: flex; gap: 1.3rem; overflow-x: auto; scrollbar-width: none; padding-block: 4px; }
+.carrousel-fil::-webkit-scrollbar { display: none; }
+.event { position: relative; flex: 0 0 min(85%, 360px); overflow: hidden; border-radius: var(--radius); background: var(--surface); }
+.event img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; }
+.event-body { padding: var(--space-m); }
+.event time { font-size: var(--text-small); font-weight: 600; }
+.event h3 { margin: .25rem 0; font-size: 1.4rem; }
 .event p { margin: 0; color: var(--muted); }
+.event a { text-decoration: none; }
+/* Rend toute la carte cliquable */
+.event h3 a::after { content: ""; position: absolute; inset: 0; }
+.event:focus-within { outline: 3px solid var(--ink); outline-offset: -3px; }
+.carrousel-fixe .carrousel-fil { justify-content: center; }
+.carrousel-fleche {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--yellow);
+    color: var(--black);
+    font-size: 1.6rem;
+    cursor: pointer;
+}
+.carrousel-fleche[hidden], .carrousel-pause[hidden] { display: none; }
+.carrousel-avant { left: .5rem; }
+.carrousel-apres { right: .5rem; }
+.carrousel-pause { display: block; margin: var(--space-s) 0 0 auto; background: none; border: 0; color: var(--muted); font: inherit; font-size: var(--text-small); text-decoration: underline; cursor: pointer; }
 .calendar-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
 .calendar-head h2 { margin: 0; font-size: 1.4rem; }
 .calendar-head a { display: inline-grid; place-items: center; width: 44px; height: 44px; font-size: 1.5rem; text-decoration: none; }
@@ -225,7 +253,7 @@ h2 { font-size: var(--title-2); }
 
 /* Tablettes et téléphones */
 @media (max-width: 1150px) {
-    .hero, .footer-top, .events { grid-template-columns: 1fr; }
+    .hero, .footer-top { grid-template-columns: 1fr; }
     .banner { aspect-ratio: 16 / 10; }
 
     /* Le menu ne se replie que si le JavaScript est actif */

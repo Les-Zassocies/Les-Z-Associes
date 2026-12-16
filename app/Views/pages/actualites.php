@@ -14,24 +14,34 @@ $titreMois          = ucfirst(Time::parse($calendrier->premierJour->format('Y-m-
     <p class="lead">Collectes, rencontres et moments de solidarité.</p>
 </section>
 
-<div class="container section events">
-    <section aria-labelledby="titre-evenements">
-        <h2 id="titre-evenements">Événements</h2>
-        <?php if ($evenements === []) : ?>
-            <p class="empty">Aucun événement pour le moment.</p>
-        <?php else : ?>
-            <ul class="event-list">
-                <?php foreach ($evenements as $evenement) : ?>
-                    <li class="event">
-                        <time datetime="<?= esc($evenement['date_evenement'], 'attr') ?>"><?= esc(Time::parse($evenement['date_evenement'], null, 'fr_FR')->toLocalizedString('d MMMM yyyy')) ?></time>
-                        <h3><?= esc($evenement['titre']) ?></h3>
-                        <p><?= esc($evenement['resume']) ?></p>
-                    </li>
-                <?php endforeach ?>
-            </ul>
-        <?php endif ?>
-    </section>
+<section class="container section" aria-labelledby="titre-evenements">
+    <h2 id="titre-evenements">Événements</h2>
+    <?php if ($evenements === []) : ?>
+        <p class="empty">Aucun événement pour le moment.</p>
+    <?php else : ?>
+        <div class="carrousel<?= count($evenements) === 1 ? ' carrousel-fixe' : '' ?>" data-carrousel>
+            <div class="carrousel-cadre">
+                <ul class="carrousel-fil">
+                    <?php foreach ($evenements as $evenement) : ?>
+                        <li class="event" data-a-venir="<?= $evenement['date_evenement'] >= $aujourdhui ? '1' : '0' ?>">
+                            <img src="<?= esc(base_url($evenement['image'] ?: 'assets/img/solidarite.jpg'), 'attr') ?>" alt="">
+                            <div class="event-body">
+                                <time datetime="<?= esc($evenement['date_evenement'], 'attr') ?>"><?= esc(Time::parse($evenement['date_evenement'], null, 'fr_FR')->toLocalizedString('d MMMM yyyy')) ?></time>
+                                <h3><a href="<?= site_url('evenements/' . $evenement['id']) ?>"><?= esc($evenement['titre']) ?></a></h3>
+                                <p><?= esc($evenement['resume']) ?></p>
+                            </div>
+                        </li>
+                    <?php endforeach ?>
+                </ul>
+                <button class="carrousel-fleche carrousel-avant" type="button" data-sens="-1" hidden><span class="sr-only">Événement précédent</span><span aria-hidden="true">‹</span></button>
+                <button class="carrousel-fleche carrousel-apres" type="button" data-sens="1" hidden><span class="sr-only">Événement suivant</span><span aria-hidden="true">›</span></button>
+            </div>
+            <button class="carrousel-pause" type="button" hidden>Mettre en pause</button>
+        </div>
+    <?php endif ?>
+</section>
 
+<div class="container section">
     <section class="calendar" id="calendrier" aria-labelledby="titre-calendrier">
         <div class="calendar-head">
             <h2 id="titre-calendrier"><?= esc($titreMois) ?></h2>
@@ -102,4 +112,5 @@ $titreMois          = ucfirst(Time::parse($calendrier->premierJour->format('Y-m-
         <?php endif ?>
     <?php endif ?>
 </section>
+<script src="<?= base_url('assets/js/carrousel.js') ?>" defer></script>
 <?= $this->endSection() ?>

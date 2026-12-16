@@ -26,7 +26,8 @@ class Actualite extends BaseController
         return view('pages/actualites', [
             'title'          => 'Actualités et événements',
             'description'    => 'Les actualités et les événements de l’association Les Z’Associés, au Havre.',
-            'evenements'     => $evenementModel->listerALaUne($aujourdhui->format('Y-m-d')),
+            'evenements'     => $evenementModel->listerALaUne($aujourdhui->format('Y-m-d'), 8),
+            'aujourdhui'     => $aujourdhui->format('Y-m-d'),
             'calendrier'     => $calendrier,
             'evenementsMois' => $evenementModel->listerEntre(
                 $calendrier->premierJour->format('Y-m-d'),

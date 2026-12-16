@@ -9,6 +9,7 @@ $routes->get('actions', 'Mission::index');
 // 9 chiffres au plus : reste dans les limites d'un identifiant en base
 $routes->get('actions/([0-9]{1,9})', 'Mission::detail/$1');
 $routes->get('actualites', 'Actualite::index');
+$routes->get('evenements/([0-9]{1,9})', 'Evenement::detail/$1');
 
 // Contact : formulaire (KAN-32), messages transmis par e-mail et non stockés (KAN-33). CSRF global (KAN-44).
 $routes->group('contact', static function (RouteCollection $routes): void {

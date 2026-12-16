@@ -12,7 +12,7 @@ class EvenementModel extends Model
     protected $table         = 'evenements';
     protected $primaryKey    = 'id';
     protected $returnType    = 'array';
-    protected $allowedFields = ['titre', 'resume', 'date_evenement'];
+    protected $allowedFields = ['titre', 'resume', 'date_evenement', 'image'];
     protected $useTimestamps = true;
 
     // Validation appliquée automatiquement aux insert()/update() (KAN-38).
@@ -38,7 +38,8 @@ class EvenementModel extends Model
     ];
 
     /**
-     * Retourne les prochains événements, complétés par les plus récents s'il en manque.
+     * Retourne les prochains événements, précédés du dernier passé et complétés par
+     * d'autres événements passés s'il reste de la place.
      *
      * @param string $aujourdhui date au format AAAA-MM-JJ
      *
@@ -46,23 +47,18 @@ class EvenementModel extends Model
      */
     public function listerALaUne(string $aujourdhui, int $limite = 3): array
     {
-        $evenements = $this->where('date_evenement >=', $aujourdhui)
+        $aVenir = $this->where('date_evenement >=', $aujourdhui)
             ->orderBy('date_evenement')
             ->orderBy('id')
             ->findAll($limite);
 
-        $placesRestantes = $limite - count($evenements);
+        $passes = $this->where('date_evenement <', $aujourdhui)
+            ->orderBy('date_evenement', 'DESC')
+            ->orderBy('id', 'DESC')
+            ->findAll(max(1, $limite - count($aVenir)));
 
-        if ($placesRestantes > 0) {
-            $evenementsPasses = $this->where('date_evenement <', $aujourdhui)
-                ->orderBy('date_evenement', 'DESC')
-                ->orderBy('id', 'DESC')
-                ->findAll($placesRestantes);
-
-            $evenements = [...array_reverse($evenementsPasses), ...$evenements];
-        }
-
-        return $evenements;
+        // Une place est gardée pour l'événement qui vient de passer
+        return [...array_reverse($passes), ...array_slice($aVenir, 0, $limite - count($passes))];
     }
 
     /**

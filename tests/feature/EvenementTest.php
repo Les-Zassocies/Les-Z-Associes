@@ -68,6 +68,26 @@ final class EvenementTest extends CIUnitTestCase
         $this->assertSame(['2026-11-17', '2026-11-18', '2026-11-19'], array_column($evenements, 'date_evenement'));
     }
 
+    public function testGardeLeDernierEvenementPasse(): void
+    {
+        foreach (['2026-11-01', '2026-11-20', '2026-11-21', '2026-11-22'] as $date) {
+            $this->ajouterEvenement('Événement', $date);
+        }
+
+        $evenements = (new EvenementModel())->listerALaUne('2026-11-15');
+
+        $this->assertSame(['2026-11-01', '2026-11-20', '2026-11-21'], array_column($evenements, 'date_evenement'));
+    }
+
+    public function testLeFilMeneVersLaPageDeLEvenement(): void
+    {
+        $this->ajouterEvenement('Collecte', '2026-11-25');
+        $id = (new EvenementModel())->first()['id'];
+
+        $this->assertStringContainsString('carrousel-fixe', (string) $this->get('actualites')->response()->getBody());
+        $this->get('evenements/' . $id)->assertSee('Collecte', 'h1');
+    }
+
     private function ajouterEvenement(string $titre, string $date): void
     {
         (new EvenementModel())->insert([
