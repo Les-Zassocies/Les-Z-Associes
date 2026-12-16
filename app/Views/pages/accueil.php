@@ -7,7 +7,7 @@
         <h1>La solidarité,<br>c’est nous.<br>C’est vous.</h1>
         <p class="lead">Les Z’Associés rassemblent celles et ceux qui veulent agir.</p>
         <div class="actions">
-            <a class="btn btn-primary" href="<?= site_url('actions') ?>">Découvrir nos actions ↗</a>
+            <a class="btn btn-primary" href="<?= site_url('actions') ?>">Découvrir nos actions</a>
             <a class="btn btn-outline" href="<?= site_url('benevole') ?>">Devenir bénévole</a>
         </div>
     </div>
@@ -17,7 +17,7 @@
 <section class="container section">
     <div class="section-head">
         <h2>Découvrez nos missions</h2>
-        <a class="btn btn-outline" href="<?= site_url('actions') ?>">Toutes nos missions ↗</a>
+        <a class="btn btn-outline" href="<?= site_url('actions') ?>">Toutes nos missions</a>
     </div>
 
     <?php if ($missions === []) : ?>
@@ -30,7 +30,7 @@
                     <div class="mission-body">
                         <h3><?= esc($mission['titre']) ?></h3>
                         <p><?= esc($mission['resume']) ?></p>
-                        <a href="<?= site_url('actions/' . $mission['id']) ?>">Découvrir la mission<span class="sr-only"> : <?= esc($mission['titre']) ?></span> ↗</a>
+                        <a href="<?= site_url('actions/' . $mission['id']) ?>">Découvrir la mission<span class="sr-only"> : <?= esc($mission['titre']) ?></span></a>
                     </div>
                 </article>
             <?php endforeach ?>
@@ -41,7 +41,7 @@
 <section class="container section">
     <div class="section-head">
         <h2>Nos actualités</h2>
-        <a href="<?= site_url('actualites') ?>">Toutes les actualités ↗</a>
+        <a href="<?= site_url('actualites') ?>">Toutes les actualités</a>
     </div>
 
     <?php if ($actualites === []) : ?>
@@ -68,8 +68,8 @@
             <p>Un peu de temps, une idée ou un don : votre aide compte.</p>
         </div>
         <div class="actions">
-            <a class="btn btn-dark" href="<?= site_url('don') ?>">Faire un don ↗</a>
-            <a class="btn btn-dark" href="<?= site_url('benevole') ?>">Devenir bénévole ↗</a>
+            <a class="btn btn-dark" href="<?= site_url('don') ?>">Faire un don</a>
+            <a class="btn btn-dark" href="<?= site_url('benevole') ?>">Devenir bénévole</a>
         </div>
     </div>
 </section>
