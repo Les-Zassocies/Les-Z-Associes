@@ -80,7 +80,8 @@ h2 { font-size: var(--title-2); }
     cursor: pointer;
 }
 .btn:hover { filter: brightness(.94); }
-:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.band-dark :focus-visible, .site-footer :focus-visible { outline-color: var(--yellow); }
 .band-yellow :focus-visible { outline-color: var(--black); }
 .btn-primary { background: var(--yellow); color: var(--black); }
 .btn-outline { border-color: var(--ink); background: var(--surface); color: var(--ink); }
