@@ -10,6 +10,10 @@
             <h2>Actualités</h2>
             <p>Créer, modifier et supprimer les actualités du site.</p>
         </a>
+        <a class="admin-carte" href="<?= site_url('admin/missions') ?>">
+            <h2>Photos des missions</h2>
+            <p>Téléverser et retirer les photos de chaque mission.</p>
+        </a>
     </div>
 
     <p>Les autres rubriques de gestion (photos des missions, textes et

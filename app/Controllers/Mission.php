@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\MissionModel;
+use App\Models\PhotoModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 
 /**
@@ -47,6 +48,7 @@ class Mission extends BaseController
             'description' => $mission['resume'],
             'mission'     => $mission,
             'categories'  => MissionModel::CATEGORIES,
+            'photos'      => (new PhotoModel())->pourMission($idMission),
         ]);
     }
 }

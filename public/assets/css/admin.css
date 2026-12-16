@@ -224,3 +224,28 @@ body.admin {
 
 /* Listes de consultation : défilement sur petit écran */
 .admin-table-defilante { overflow-x: auto; }
+
+/* Galerie des photos de mission (KAN-37) */
+.admin-galerie {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.admin-galerie-item {
+    margin: 0;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    padding: 0.5rem;
+    text-align: center;
+}
+
+.admin-galerie-item img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+}
