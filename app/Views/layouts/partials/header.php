@@ -1,6 +1,7 @@
 <?php
 // Menu principal : chemin => libellé
 $menu = [
+    '/'           => 'Accueil',
     'association' => 'L’association',
     'actions'     => 'Nos actions',
     'actualites'  => 'Actualités',
@@ -24,7 +25,7 @@ $menu = [
         <nav class="menu" id="menu" aria-label="Menu principal">
             <ul>
                 <?php foreach ($menu as $path => $label) : ?>
-                    <li><a href="<?= site_url($path) ?>"<?= url_is($path) ? ' aria-current="page"' : '' ?>><?= esc($label) ?></a></li>
+                    <li><a href="<?= site_url($path) ?>"<?= url_is($path) || ($path !== '/' && url_is($path . '/*')) ? ' aria-current="page"' : '' ?>><?= esc($label) ?></a></li>
                 <?php endforeach ?>
                 <li><a class="btn btn-primary" href="<?= site_url('don') ?>">Faire un don ↗</a></li>
             </ul>
