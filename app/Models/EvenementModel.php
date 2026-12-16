@@ -15,6 +15,28 @@ class EvenementModel extends Model
     protected $allowedFields = ['titre', 'resume', 'date_evenement'];
     protected $useTimestamps = true;
 
+    // Validation appliquée automatiquement aux insert()/update() (KAN-38).
+    protected $validationRules = [
+        'titre'          => 'required|max_length[150]',
+        'resume'         => 'required|max_length[255]',
+        'date_evenement' => 'required|valid_date[Y-m-d]',
+    ];
+
+    protected $validationMessages = [
+        'titre' => [
+            'required'   => 'Le titre est obligatoire.',
+            'max_length' => 'Le titre ne doit pas dépasser 150 caractères.',
+        ],
+        'resume' => [
+            'required'   => 'Le résumé est obligatoire.',
+            'max_length' => 'Le résumé ne doit pas dépasser 255 caractères.',
+        ],
+        'date_evenement' => [
+            'required'   => "La date de l'événement est obligatoire.",
+            'valid_date' => "La date de l'événement doit être une date valide (AAAA-MM-JJ).",
+        ],
+    ];
+
     /**
      * Retourne les prochains événements, complétés par les plus récents s'il en manque.
      *

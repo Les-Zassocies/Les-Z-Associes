@@ -61,6 +61,26 @@
 # admin.default.password =
 
 #--------------------------------------------------------------------
+# CONTACT / E-MAIL (KAN-33)
+#--------------------------------------------------------------------
+# Les messages du formulaire de contact sont transmis par e-mail (aucun
+# stockage). Paramètres SMTP à définir dans votre .env local uniquement :
+# NE JAMAIS committer d'identifiants réels.
+#
+# Destinataire des messages (sinon Config\Association::$email est utilisé) :
+# contact.destinataire = contact@les-z-associes.fr
+#
+# Transport des e-mails (par défaut 'mail' ; passer à 'smtp' en production) :
+# email.protocol   = smtp
+# email.SMTPHost   = smtp.exemple.fr
+# email.SMTPUser   = contact@les-z-associes.fr
+# email.SMTPPass   =
+# email.SMTPPort   = 587
+# email.SMTPCrypto = tls
+# email.fromEmail  = contact@les-z-associes.fr
+# email.fromName   = Les Z'Associés
+
+#--------------------------------------------------------------------
 # ENCRYPTION
 #--------------------------------------------------------------------
 

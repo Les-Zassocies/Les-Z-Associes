@@ -31,6 +31,7 @@ class Database extends Config
         'password'     => '',
         'database'     => '',
         'DBDriver'     => 'Postgre',
+        'schema'       => 'public',
         'DBPrefix'     => '',
         'pConnect'     => false,
         'DBDebug'      => true,

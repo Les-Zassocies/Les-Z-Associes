@@ -4,13 +4,13 @@
 <section class="container section">
     <p class="eyebrow">L’association · <?= esc($association->nom) ?></p>
     <h1><?= esc($association->nom) ?></h1>
-    <p class="lead"><?= esc($association->introduction) ?></p>
+    <p class="lead"><?= esc($textes['association.introduction'] ?? $association->introduction) ?></p>
     <img class="rounded banner" src="<?= base_url('assets/img/solidarite.jpg') ?>" alt="Des mains réunies en signe de solidarité">
 </section>
 
 <section class="container section">
     <p class="eyebrow">Nos origines</p>
-    <h2 class="multiline"><?= esc($association->titreHistoire) ?></h2>
+    <h2 class="multiline"><?= esc($textes['association.titreHistoire'] ?? $association->titreHistoire) ?></h2>
     <?php foreach ($association->paragraphesHistoire as $paragraphe) : ?>
         <p><?= esc($paragraphe) ?></p>
     <?php endforeach ?>
@@ -32,7 +32,7 @@
 <section class="band band-dark">
     <div class="container">
         <h2>Nos objectifs</h2>
-        <p class="lead"><?= esc($association->introductionObjectifs) ?></p>
+        <p class="lead"><?= esc($textes['association.introductionObjectifs'] ?? $association->introductionObjectifs) ?></p>
         <div class="cards">
             <?php foreach ($association->objectifs as $objectif) : ?>
                 <article class="card">
@@ -46,7 +46,7 @@
 
 <section class="container section">
     <h2>Nos membres</h2>
-    <p class="lead"><?= esc($association->introductionMembres) ?></p>
+    <p class="lead"><?= esc($textes['association.introductionMembres'] ?? $association->introductionMembres) ?></p>
     <?php if ($membres === []) : ?>
         <p>Les membres seront bientôt présentés ici.</p>
     <?php else : ?>
@@ -71,7 +71,7 @@
 <section class="band band-dark">
     <div class="container">
         <h2>Remerciements</h2>
-        <p class="lead"><?= esc($association->introductionRemerciements) ?></p>
+        <p class="lead"><?= esc($textes['association.introductionRemerciements'] ?? $association->introductionRemerciements) ?></p>
         <div class="cards">
             <?php foreach ($association->remerciements as $remerciement) : ?>
                 <article class="card">
@@ -85,7 +85,7 @@
 
 <section class="band band-yellow">
     <div class="container">
-        <h2><?= esc($association->titreActions) ?></h2>
+        <h2><?= esc($textes['association.titreActions'] ?? $association->titreActions) ?></h2>
         <a class="btn btn-dark" href="<?= site_url('actions') ?>">Découvrir nos actions</a>
     </div>
 </section>
