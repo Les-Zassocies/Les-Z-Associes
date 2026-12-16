@@ -22,5 +22,7 @@ class DemoSeeder extends Seeder
                 ]);
             }
         }
+
+        $this->call(EvenementSeeder::class);
     }
 }
