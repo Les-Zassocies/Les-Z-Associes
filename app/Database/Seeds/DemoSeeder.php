@@ -20,5 +20,15 @@ class DemoSeeder extends Seeder
                 ]);
             }
         }
+
+        if ($this->db->table('actualites')->countAllResults() === 0) {
+            foreach (['2026-11-14', '2026-12-01', '2026-12-10'] as $i => $date) {
+                $this->db->table('actualites')->insert([
+                    'titre'            => 'Actualité d’exemple ' . ($i + 1),
+                    'extrait'          => 'Exemple de courte description de l’actualité.',
+                    'date_publication' => $date,
+                ]);
+            }
+        }
     }
 }

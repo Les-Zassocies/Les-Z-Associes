@@ -146,6 +146,11 @@ h2 { font-size: var(--title-2); }
 .mission-body { padding: var(--space-m); }
 .mission-body a { font-weight: 600; text-decoration: none; }
 
+.news li { border-top: 1px solid var(--border); padding-block: var(--space-m); }
+.news time { font-size: var(--text-small); color: var(--muted); }
+.news h3, .news p { margin: .25rem 0; }
+.news a { text-decoration: none; }
+
 /* Pied de page */
 .site-footer { background: var(--dark-bg); color: var(--dark-ink); padding-block: 4rem 3rem; font-size: .9rem; }
 .site-footer a { text-decoration: none; }

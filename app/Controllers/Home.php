@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Models\ActualiteModel;
 use App\Models\MissionModel;
 use CodeIgniter\Database\Exceptions\DatabaseException;
 use Config\Association;
@@ -14,6 +15,7 @@ class Home extends BaseController
             'title'       => 'Accueil',
             'description' => 'Les Z’Associés, association humanitaire au Havre.',
             'missions'    => $this->lire(static fn (): array => model(MissionModel::class)->phares()),
+            'actualites'  => $this->lire(static fn (): array => model(ActualiteModel::class)->dernieres()),
         ]);
     }
 

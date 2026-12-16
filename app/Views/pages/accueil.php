@@ -37,6 +37,29 @@
     <?php endif ?>
 </section>
 
+<section class="container section">
+    <div class="section-head">
+        <h2>Nos actualités</h2>
+        <a href="<?= site_url('actualites') ?>">Toutes les actualités ↗</a>
+    </div>
+
+    <?php if ($actualites === []) : ?>
+        <p>Aucune actualité pour le moment.</p>
+    <?php else : ?>
+        <ul class="news">
+            <?php foreach ($actualites as $actualite) : ?>
+                <li>
+                    <time datetime="<?= esc($actualite['date_publication'], 'attr') ?>">
+                        <?= esc(\CodeIgniter\I18n\Time::parse($actualite['date_publication'], null, 'fr_FR')->toLocalizedString('d MMMM yyyy')) ?>
+                    </time>
+                    <h3><a href="<?= site_url('actualites') ?>"><?= esc($actualite['titre']) ?></a></h3>
+                    <p><?= esc($actualite['extrait']) ?></p>
+                </li>
+            <?php endforeach ?>
+        </ul>
+    <?php endif ?>
+</section>
+
 <section class="band band-yellow">
     <div class="container band-row">
         <div>
