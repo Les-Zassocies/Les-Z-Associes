@@ -23,17 +23,24 @@
     <?php if ($missions === []) : ?>
         <p>Les missions seront bientôt présentées ici.</p>
     <?php else : ?>
-        <div class="cards">
-            <?php foreach ($missions as $mission) : ?>
-                <article class="mission">
-                    <img src="<?= base_url($mission['image'] ?: 'assets/img/solidarite.jpg') ?>" alt="" loading="lazy">
-                    <div class="mission-body">
-                        <h3><?= esc($mission['titre']) ?></h3>
-                        <p><?= esc($mission['resume']) ?></p>
-                        <a href="<?= site_url('actions/' . $mission['id']) ?>">Découvrir la mission<span class="sr-only"> : <?= esc($mission['titre']) ?></span></a>
-                    </div>
-                </article>
-            <?php endforeach ?>
+        <div class="carrousel<?= count($missions) === 1 ? ' carrousel-fixe' : '' ?>" data-carrousel>
+            <div class="carrousel-cadre">
+                <ul class="carrousel-fil">
+                    <?php foreach ($missions as $mission) : ?>
+                        <li class="mission">
+                            <img src="<?= base_url($mission['image'] ?: 'assets/img/solidarite.jpg') ?>" alt="">
+                            <div class="mission-body">
+                                <h3><?= esc($mission['titre']) ?></h3>
+                                <p><?= esc($mission['resume']) ?></p>
+                                <a href="<?= site_url('actions/' . $mission['id']) ?>">Découvrir la mission<span class="sr-only"> : <?= esc($mission['titre']) ?></span></a>
+                            </div>
+                        </li>
+                    <?php endforeach ?>
+                </ul>
+                <button class="carrousel-fleche carrousel-avant" type="button" data-sens="-1" hidden><span class="sr-only">Mission précédente</span><span aria-hidden="true">‹</span></button>
+                <button class="carrousel-fleche carrousel-apres" type="button" data-sens="1" hidden><span class="sr-only">Mission suivante</span><span aria-hidden="true">›</span></button>
+            </div>
+            <button class="carrousel-pause" type="button" hidden>Mettre en pause</button>
         </div>
     <?php endif ?>
 </section>
@@ -73,4 +80,5 @@
         </div>
     </div>
 </section>
+<script src="<?= base_url('assets/js/carrousel.js') ?>" defer></script>
 <?= $this->endSection() ?>
