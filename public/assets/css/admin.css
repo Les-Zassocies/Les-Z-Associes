@@ -106,3 +106,9 @@ body.admin {
     color: var(--vert);
     border: 1px solid var(--vert);
 }
+
+/* Listes de consultation */
+.admin-table-defilante { overflow-x: auto; }
+.admin-table { width: 100%; border-collapse: collapse; margin-top: 1rem; background: #fff; }
+.admin-table th, .admin-table td { padding: 0.6rem 0.8rem; border-bottom: 1px solid #e0e0e0; text-align: left; }
+.admin-table th { background: #fafafa; }
