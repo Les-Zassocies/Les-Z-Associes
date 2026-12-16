@@ -1,16 +1,18 @@
 :root {
+    color-scheme: light dark;
+
     /* Palette noir / jaune (charte, à confirmer avec l'association) */
     --black: #1a1d19;
     --yellow: #f5cf47;
     --white: #fff;
 
     /* Rôles */
-    --bg: #f9f8f2;
-    --ink: var(--black);
-    --muted: #5c6058;
-    --surface: var(--white);
-    --border: #dddfd4;
-    --dark-bg: var(--black);
+    --bg: light-dark(#f9f8f2, #141613);
+    --ink: light-dark(#1a1d19, #f3f2ec);
+    --muted: light-dark(#5c6058, #b4b8ae);
+    --surface: light-dark(#ffffff, #20231f);
+    --border: light-dark(#dddfd4, #373b34);
+    --dark-bg: light-dark(#1a1d19, #0c0e0b);
     --dark-ink: var(--white);
     --card-dark: #292d28;
 
@@ -28,6 +30,10 @@
     --radius: 12px;
     --radius-btn: 8px;
 }
+
+/* Choix fait avec le bouton, prioritaire sur le réglage du système */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -113,6 +119,16 @@ h2 { font-size: var(--title-2); }
     font-size: 1.5rem;
     cursor: pointer;
 }
+
+.theme-toggle {
+    margin-left: auto;
+    background: none;
+    border: 0;
+    color: inherit;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+.theme-toggle[hidden] { display: none; }
 
 /* Contenu */
 .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }

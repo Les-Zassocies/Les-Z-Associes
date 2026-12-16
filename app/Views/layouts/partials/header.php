@@ -17,6 +17,11 @@ $menu = [
             <span>Les Z’Associés</span>
         </a>
 
+        <button class="theme-toggle" type="button" aria-pressed="false" hidden>
+            <span class="sr-only">Mode sombre</span>
+            <span aria-hidden="true">◐</span>
+        </button>
+
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
             <span class="sr-only">Menu</span>
             <span aria-hidden="true">☰</span>
