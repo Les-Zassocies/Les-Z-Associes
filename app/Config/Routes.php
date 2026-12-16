@@ -10,6 +10,12 @@ $routes->get('actions', 'Mission::index');
 $routes->get('actions/([0-9]{1,9})', 'Mission::detail/$1');
 $routes->get('actualites', 'Actualite::index');
 
+// Contact (KAN-32)
+$routes->group('contact', ['filter' => 'csrf'], static function (RouteCollection $routes): void {
+    $routes->get('', 'Contact::index');
+    $routes->post('', 'Contact::envoyer');
+});
+
 // Adhésion en ligne (KAN-53)
 $routes->group('adherer', ['filter' => 'csrf'], static function (RouteCollection $routes): void {
     $routes->get('', 'Adhesion::index');
