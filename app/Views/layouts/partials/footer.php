@@ -54,7 +54,7 @@ $association = config('Association');
             <?php foreach ($association->reseaux as $nom => $url) : ?>
                 <li>
                     <?php if ($url !== '') : ?>
-                        <a href="<?= esc($url, 'attr') ?>" target="_blank" rel="noopener noreferrer"><?= esc($nom) ?> ↗<span class="sr-only"> (nouvel onglet)</span></a>
+                        <a href="<?= esc($url, 'attr') ?>" target="_blank" rel="noopener noreferrer"><?= esc($nom) ?><span class="sr-only"> (nouvel onglet)</span></a>
                     <?php else : ?>
                         <span><?= esc($nom) ?></span>
                     <?php endif ?>

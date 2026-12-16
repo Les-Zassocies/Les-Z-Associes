@@ -62,7 +62,7 @@
 <section class="band band-yellow">
     <div class="container">
         <h2><?= esc($association->titreActions) ?></h2>
-        <a class="btn btn-dark" href="<?= site_url('actions') ?>">Découvrir nos actions ↗</a>
+        <a class="btn btn-dark" href="<?= site_url('actions') ?>">Découvrir nos actions</a>
     </div>
 </section>
 <?= $this->endSection() ?>

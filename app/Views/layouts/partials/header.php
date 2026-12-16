@@ -32,7 +32,7 @@ $menu = [
                 <?php foreach ($menu as $path => $label) : ?>
                     <li><a href="<?= site_url($path) ?>"<?= url_is($path) || ($path !== '/' && url_is($path . '/*')) ? ' aria-current="page"' : '' ?>><?= esc($label) ?></a></li>
                 <?php endforeach ?>
-                <li><a class="btn btn-primary" href="<?= site_url('don') ?>">Faire un don ↗</a></li>
+                <li><a class="btn btn-primary" href="<?= site_url('don') ?>">Faire un don</a></li>
             </ul>
         </nav>
     </div>

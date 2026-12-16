@@ -19,3 +19,7 @@ CLAUDE.md
 vendor/
 build/
 .php-cs-fixer.cache
+
+# Journaux générés par CodeIgniter
+writable/logs/*
+!writable/logs/index.html
