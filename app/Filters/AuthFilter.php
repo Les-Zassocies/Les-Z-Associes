@@ -21,6 +21,10 @@ class AuthFilter implements FilterInterface
      * @param array|null $arguments
      *
      * @return RequestInterface|ResponseInterface|void
+     *
+     * Signature imposée par FilterInterface ; les paramètres non utilisés
+     * ici sont obligatoires.
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function before(RequestInterface $request, $arguments = null)
     {
@@ -37,6 +41,10 @@ class AuthFilter implements FilterInterface
      * @param array|null $arguments
      *
      * @return void
+     *
+     * Signature imposée par FilterInterface ; les paramètres non utilisés
+     * ici sont obligatoires.
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function after(RequestInterface $request, ResponseInterface $response, $arguments = null)
     {
