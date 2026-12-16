@@ -342,3 +342,8 @@ h2 { font-size: var(--title-2); }
     cursor: pointer;
 }
 .cookies-bandeau__btn--accepter { background: var(--yellow); border-color: var(--yellow); color: var(--black); }
+
+/* Page « Gérer les cookies » (KAN-46) */
+.cookies-preferences__etat { font-weight: 600; color: var(--ink); }
+.cookies-preferences__actions { display: flex; flex-wrap: wrap; gap: var(--space-s); margin: var(--space-s) 0; }
+.cookies-preferences__note { font-size: var(--text-small); color: var(--ink); }
