@@ -81,3 +81,7 @@ $routes->group('admin', ['filter' => 'csrf'], static function (RouteCollection $
         $routes->get('newsletter/export', 'Admin\Newsletter::exporter');
     });
 });
+
+// Pages légales / RGPD (KAN-45)
+$routes->get('mentions-legales', 'Legal::mentions');
+$routes->get('confidentialite', 'Legal::confidentialite');
