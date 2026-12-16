@@ -25,5 +25,6 @@ class DemoSeeder extends Seeder
         }
 
         $this->call(EvenementSeeder::class);
+        $this->call(ContenuSeeder::class);
     }
 }
