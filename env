@@ -27,6 +27,25 @@
 # app.CSPEnabled = false
 
 #--------------------------------------------------------------------
+# HTTPS EN PRODUCTION (KAN-43)
+#--------------------------------------------------------------------
+# En production, servir le site exclusivement en HTTPS (le certificat TLS
+# est fourni par l'hébergeur : Let's Encrypt ou équivalent).
+#
+# 1) Déclarer l'environnement de production :
+# CI_ENVIRONMENT = production
+#
+# 2) URL de base en https (évite tout contenu mixte, car les assets sont
+#    résolus via base_url()/site_url()) :
+# app.baseURL = 'https://www.les-z-associes.fr/'
+#
+# 3) Forcer HTTPS : redirige toute requête HTTP vers HTTPS et envoie l'en-tête
+#    HSTS. Le filtre requis « forcehttps » (app/Config/Filters.php) applique
+#    automatiquement ce réglage ; aucune autre modification de code n'est
+#    nécessaire. NE PAS activer en local (php spark serve tourne en http).
+# app.forceGlobalSecureRequests = true
+
+#--------------------------------------------------------------------
 # DATABASE
 #--------------------------------------------------------------------
 
