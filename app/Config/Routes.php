@@ -93,3 +93,4 @@ $routes->group('admin', static function (RouteCollection $routes): void {
 // Pages légales / RGPD (KAN-45)
 $routes->get('mentions-legales', 'Legal::mentions');
 $routes->get('confidentialite', 'Legal::confidentialite');
+$routes->get('cookies', 'Legal::cookies');
