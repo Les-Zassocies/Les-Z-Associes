@@ -21,24 +21,24 @@
         <div class="champ">
             <label for="titre">Titre</label>
             <input type="text" id="titre" name="titre" maxlength="150" required
-                   value="<?= old('titre', $actualite['titre'] ?? '') ?>">
+                   value="<?= esc(old('titre', $actualite['titre'] ?? '', false)) ?>">
         </div>
 
         <div class="champ">
             <label for="extrait">Extrait</label>
             <input type="text" id="extrait" name="extrait" maxlength="255" required
-                   value="<?= old('extrait', $actualite['extrait'] ?? '') ?>">
+                   value="<?= esc(old('extrait', $actualite['extrait'] ?? '', false)) ?>">
         </div>
 
         <div class="champ">
             <label for="date_publication">Date de publication</label>
             <input type="date" id="date_publication" name="date_publication" required
-                   value="<?= old('date_publication', $actualite['date_publication'] ?? '') ?>">
+                   value="<?= esc(old('date_publication', $actualite['date_publication'] ?? '', false)) ?>">
         </div>
 
         <div class="champ">
             <label for="contenu">Contenu</label>
-            <textarea id="contenu" name="contenu" rows="8"><?= old('contenu', $actualite['contenu'] ?? '') ?></textarea>
+            <textarea id="contenu" name="contenu" rows="8"><?= esc(old('contenu', $actualite['contenu'] ?? '', false)) ?></textarea>
         </div>
 
         <div class="admin-form-actions">
