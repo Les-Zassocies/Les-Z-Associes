@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+jobs:
+  qualite:
+    name: Qualité du code
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: intl, mbstring, sqlite3
+          coverage: none
+
+      - name: Syntaxe PHP
+        run: composer lint
+
+      - name: Installation des dépendances
+        run: |
+          composer validate --no-check-publish
+          composer install --no-interaction --no-progress --prefer-dist
+
+      # "!cancelled()" : toutes les vérifications tournent, même si l'une échoue
+      - name: Style (PSR-12)
+        if: ${{ !cancelled() }}
+        run: composer style
+
+      - name: Analyse statique (PHPStan)
+        if: ${{ !cancelled() }}
+        run: composer analyse
+
+      - name: Code mort (PHPMD)
+        if: ${{ !cancelled() }}
+        run: composer deadcode
+
+      - name: Vues et ressources inutilisées
+        if: ${{ !cancelled() }}
+        run: composer orphans
+
+      - name: Tests
+        if: ${{ !cancelled() }}
+        run: composer test
