@@ -48,6 +48,12 @@ $routes->group('admin', ['filter' => 'csrf'], static function (RouteCollection $
         $routes->get('actualites/([0-9]{1,9})/supprimer', 'Admin\Actualite::confirmerSuppression/$1');
         $routes->post('actualites/([0-9]{1,9})/supprimer', 'Admin\Actualite::supprimer/$1');
 
+        // Photos par mission (KAN-37). Téléversement et suppression en POST.
+        $routes->get('missions', 'Admin\MissionPhoto::index');
+        $routes->get('missions/([0-9]{1,9})/photos', 'Admin\MissionPhoto::gerer/$1');
+        $routes->post('missions/([0-9]{1,9})/photos', 'Admin\MissionPhoto::televerser/$1');
+        $routes->post('missions/([0-9]{1,9})/photos/([0-9]{1,9})/supprimer', 'Admin\MissionPhoto::supprimer/$1/$2');
+
         $routes->get('adhesions', 'Admin\Adhesion::index');
         $routes->get('adhesions/export', 'Admin\Adhesion::exporter');
         $routes->get('newsletter', 'Admin\Newsletter::index');
