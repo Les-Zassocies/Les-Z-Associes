@@ -27,6 +27,8 @@
                         <td><?= esc($evenement['date_evenement']) ?></td>
                         <td class="admin-table-actions">
                             <a class="admin-bouton admin-bouton-petit"
+                               href="<?= site_url('admin/evenements/' . $evenement['id'] . '/inscriptions') ?>">Inscriptions</a>
+                            <a class="admin-bouton admin-bouton-petit"
                                href="<?= site_url('admin/evenements/' . $evenement['id'] . '/modifier') ?>">Modifier</a>
                             <a class="admin-bouton admin-bouton-petit admin-bouton-danger"
                                href="<?= site_url('admin/evenements/' . $evenement['id'] . '/supprimer') ?>">Supprimer</a>

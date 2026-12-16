@@ -6,7 +6,7 @@
 
     <p>Voulez-vous vraiment supprimer définitivement l'événement
        « <strong><?= esc($evenement['titre']) ?></strong> » prévu le
-       <?= esc($evenement['date_evenement']) ?> ? Cette action est irréversible.</p>
+       <?= esc($evenement['date_evenement']) ?> ? Les inscriptions à cet événement seront aussi supprimées. Cette action est irréversible.</p>
 
     <?= form_open(site_url('admin/evenements/' . $evenement['id'] . '/supprimer')) ?>
         <?= csrf_field() ?>
