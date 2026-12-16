@@ -29,6 +29,8 @@
             votre candidature et vous recontacter.</li>
         <li><strong>Newsletter</strong> : adresse e-mail, pour vous envoyer les actualités
             de l’association. Désinscription possible à tout moment.</li>
+        <li><strong>Inscription à un événement</strong> : nom, prénom et adresse e-mail, pour gérer
+            votre participation.</li>
         <li><strong>Adhésion</strong> : informations nécessaires à la gestion de votre adhésion.</li>
     </ul>
 

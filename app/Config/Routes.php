@@ -10,6 +10,8 @@ $routes->get('actions', 'Mission::index');
 $routes->get('actions/([0-9]{1,9})', 'Mission::detail/$1');
 $routes->get('actualites', 'Actualite::index');
 $routes->get('evenements/([0-9]{1,9})', 'Evenement::detail/$1');
+// Inscription à un événement (KAN-55)
+$routes->post('evenements/([0-9]{1,9})', 'Evenement::inscrire/$1');
 
 // Contact : formulaire (KAN-32), messages transmis par e-mail et non stockés (KAN-33). CSRF global (KAN-44).
 $routes->group('contact', static function (RouteCollection $routes): void {
@@ -71,6 +73,10 @@ $routes->group('admin', static function (RouteCollection $routes): void {
         $routes->post('evenements/([0-9]{1,9})/modifier', 'Admin\Evenement::mettreAJour/$1');
         $routes->get('evenements/([0-9]{1,9})/supprimer', 'Admin\Evenement::confirmerSuppression/$1');
         $routes->post('evenements/([0-9]{1,9})/supprimer', 'Admin\Evenement::supprimer/$1');
+
+        // Inscriptions aux événements (KAN-55)
+        $routes->get('evenements/([0-9]{1,9})/inscriptions', 'Admin\Inscription::index/$1');
+        $routes->get('evenements/([0-9]{1,9})/inscriptions/export', 'Admin\Inscription::exporter/$1');
 
         // Édition des textes du site (KAN-38). Modification en POST.
         $routes->get('textes', 'Admin\Contenu::index');
