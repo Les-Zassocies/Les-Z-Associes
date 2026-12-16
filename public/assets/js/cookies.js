@@ -33,23 +33,56 @@
         return choixEnregistre() === 'accepte';
     };
 
-    document.addEventListener('DOMContentLoaded', function () {
-        var bandeau = document.getElementById('cookies-bandeau');
-        if (!bandeau) {
+    // Met à jour le libellé d'état du panneau « Gérer les cookies » (page dédiée).
+    function majEtatPreferences(panneau) {
+        var etat = panneau.querySelector('.cookies-preferences__etat');
+        if (!etat) {
             return;
         }
+        var choix = choixEnregistre();
+        if (choix === 'accepte') {
+            etat.textContent = 'Vous avez accepté les cookies non essentiels.';
+        } else if (choix === 'refuse') {
+            etat.textContent = 'Vous avez refusé les cookies non essentiels.';
+        } else {
+            etat.textContent = panneau.dataset.cookiesDefaut || 'Aucun choix enregistré pour l’instant.';
+        }
+    }
 
-        if (choixEnregistre() === null) {
-            bandeau.hidden = false;
+    document.addEventListener('DOMContentLoaded', function () {
+        var bandeau = document.getElementById('cookies-bandeau');
+
+        if (bandeau) {
+            if (choixEnregistre() === null) {
+                bandeau.hidden = false;
+            }
+
+            bandeau.addEventListener('click', function (evenement) {
+                var bouton = evenement.target.closest('[data-cookies]');
+                if (!bouton) {
+                    return;
+                }
+                enregistrerChoix(bouton.dataset.cookies === 'accepter' ? 'accepte' : 'refuse');
+                bandeau.hidden = true;
+            });
         }
 
-        bandeau.addEventListener('click', function (evenement) {
-            var bouton = evenement.target.closest('[data-cookies]');
-            if (!bouton) {
-                return;
-            }
-            enregistrerChoix(bouton.dataset.cookies === 'accepter' ? 'accepte' : 'refuse');
-            bandeau.hidden = true;
-        });
+        // Page « Gérer les cookies » : reflète le choix courant et permet de le modifier.
+        var preferences = document.getElementById('cookies-preferences');
+        if (preferences) {
+            majEtatPreferences(preferences);
+
+            preferences.addEventListener('click', function (evenement) {
+                var bouton = evenement.target.closest('[data-cookies-pref]');
+                if (!bouton) {
+                    return;
+                }
+                enregistrerChoix(bouton.dataset.cookiesPref === 'accepter' ? 'accepte' : 'refuse');
+                majEtatPreferences(preferences);
+                if (bandeau) {
+                    bandeau.hidden = true;
+                }
+            });
+        }
     });
 })();
