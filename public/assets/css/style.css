@@ -168,6 +168,24 @@ h2 { font-size: var(--title-2); }
 .news h3, .news p { margin: .25rem 0; }
 .news a { text-decoration: none; }
 
+/* Page des missions */
+.filters { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1.75rem; }
+.filter { padding: .6rem 1rem; border-radius: 8px; background: var(--surface); font-size: .9rem; font-weight: 600; text-decoration: none; }
+.filter[aria-current] { background: var(--ink); color: var(--bg); }
+.missions { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 1.5rem; }
+.mission-card { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--surface); }
+.mission-card img { width: 100%; aspect-ratio: 5 / 3; object-fit: cover; }
+.mission-card .mission-body { padding: 1.5rem; }
+.mission-card h2 { font-size: 1.6rem; }
+.mission-card p { color: var(--muted); }
+.mission-card h2 a { text-decoration: none; }
+/* Rend toute la carte cliquable */
+.mission-card h2 a::after { content: ""; position: absolute; inset: 0; }
+.mission-card:focus-within { outline: 3px solid var(--ink); }
+.mission-more { font-weight: 600; }
+.mission-card:hover .mission-more { text-decoration: underline; }
+.empty { padding: 2rem; border-radius: var(--radius); background: var(--surface); }
+
 /* Pied de page */
 .site-footer { background: var(--dark-bg); color: var(--dark-ink); padding-block: 4rem 3rem; font-size: .9rem; }
 .site-footer a { text-decoration: none; }
