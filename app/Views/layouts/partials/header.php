@@ -13,7 +13,7 @@ $menu = [
 <header class="site-header">
     <div class="container header-inner">
         <a class="logo" href="<?= site_url('/') ?>">
-            <img src="<?= base_url('assets/img/favicon.svg') ?>" alt="" width="32" height="32">
+            <img src="<?= base_url('assets/img/favicon.jpg') ?>" alt="" width="32" height="32">
             <span>Les Z’Associés</span>
         </a>
 
