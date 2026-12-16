@@ -8,7 +8,7 @@ document.querySelectorAll('[data-carrousel]').forEach((carrousel) => {
         return; // un seul événement : il reste fixe
     }
 
-    const VITESSE = 30; // pixels par seconde
+    const VITESSE = 40; // pixels par seconde
     const pause = carrousel.querySelector('.carrousel-pause');
     const mouvementReduit = window.matchMedia('(prefers-reduced-motion: reduce)');
     const arrets = new Set();
