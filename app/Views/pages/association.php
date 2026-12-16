@@ -44,6 +44,30 @@
     </div>
 </section>
 
+<section class="container section">
+    <h2>Nos membres</h2>
+    <p class="lead"><?= esc($association->introductionMembres) ?></p>
+    <?php if ($membres === []) : ?>
+        <p>Les membres seront bientôt présentés ici.</p>
+    <?php else : ?>
+        <ul class="members">
+            <?php foreach ($membres as $membre) : ?>
+                <li class="member">
+                    <?php if ($membre['photo']) : ?>
+                        <img class="member-photo" src="<?= esc(base_url($membre['photo']), 'attr') ?>" alt="" loading="lazy">
+                    <?php else : ?>
+                        <span class="member-photo" aria-hidden="true"><?= esc(mb_strtoupper(mb_substr($membre['prenom'], 0, 1) . mb_substr($membre['nom'], 0, 1))) ?></span>
+                    <?php endif ?>
+                    <div>
+                        <h3><?= esc($membre['prenom'] . ' ' . $membre['nom']) ?></h3>
+                        <p><?= esc($membre['role']) ?></p>
+                    </div>
+                </li>
+            <?php endforeach ?>
+        </ul>
+    <?php endif ?>
+</section>
+
 <section class="band band-dark">
     <div class="container">
         <h2>Remerciements</h2>

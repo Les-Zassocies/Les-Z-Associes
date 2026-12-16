@@ -12,6 +12,7 @@ class DemoSeeder extends Seeder
     public function run(): void
     {
         $this->call(MissionSeeder::class);
+        $this->call(MembreSeeder::class);
 
         if ($this->db->table('actualites')->countAllResults() === 0) {
             foreach (['2026-11-14', '2026-12-01', '2026-12-10'] as $i => $date) {
@@ -22,5 +23,7 @@ class DemoSeeder extends Seeder
                 ]);
             }
         }
+
+        $this->call(EvenementSeeder::class);
     }
 }

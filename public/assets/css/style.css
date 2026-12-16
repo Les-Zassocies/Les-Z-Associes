@@ -148,6 +148,12 @@ h2 { font-size: var(--title-2); }
 .values { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.3rem; }
 .values h3 { margin-bottom: .25rem; }
 .values p { margin: 0; color: var(--muted); }
+.members { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 1.3rem; }
+.member { display: flex; align-items: center; gap: 1rem; padding: 1.5rem; border-radius: var(--radius); background: var(--surface); }
+.member > div { min-width: 0; overflow-wrap: anywhere; }
+.member h3 { margin-bottom: .25rem; }
+.member p { margin: 0; color: var(--muted); }
+.member-photo { display: grid; place-items: center; flex: none; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: var(--yellow); color: var(--black); font-size: 1.3rem; font-weight: 700; }
 
 .section-head {
     display: flex;
@@ -186,6 +192,26 @@ h2 { font-size: var(--title-2); }
 .mission-card:hover .mission-more { text-decoration: underline; }
 .empty { padding: 2rem; border-radius: var(--radius); background: var(--surface); }
 
+/* Page des actualités et événements */
+.events { display: grid; grid-template-columns: 4fr 3fr; gap: var(--space-l); align-items: start; }
+.event-list { display: grid; gap: 1.3rem; }
+.event, .calendar { padding: 1.5rem; border-radius: var(--radius); background: var(--surface); }
+.event time { font-size: .9rem; font-weight: 600; }
+.event h3 { margin: .25rem 0; font-size: 1.5rem; }
+.event p { margin: 0; color: var(--muted); }
+.calendar-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.calendar-head h2 { margin: 0; font-size: 1.4rem; }
+.calendar-head a { display: inline-grid; place-items: center; width: 44px; height: 44px; font-size: 1.5rem; text-decoration: none; }
+.calendar table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: center; }
+.calendar th, .calendar td { height: 3rem; padding: 0; }
+.calendar abbr { text-decoration: none; }
+.event-day { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--yellow); color: var(--black); font-weight: 700; }
+.calendar-events { margin-top: 1rem; font-size: .9rem; }
+.news-cards { align-items: start; }
+.pagination ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: 2rem; }
+.pagination a { display: block; min-width: 44px; padding: .6rem 1rem; border-radius: var(--radius-btn); background: var(--surface); font-weight: 600; text-align: center; text-decoration: none; }
+.pagination a[aria-current] { background: var(--ink); color: var(--bg); }
+
 /* Pied de page */
 .site-footer { background: var(--dark-bg); color: var(--dark-ink); padding-block: 4rem 3rem; font-size: .9rem; }
 .site-footer a { text-decoration: none; }
@@ -199,7 +225,7 @@ h2 { font-size: var(--title-2); }
 
 /* Tablettes et téléphones */
 @media (max-width: 1150px) {
-    .hero, .footer-top { grid-template-columns: 1fr; }
+    .hero, .footer-top, .events { grid-template-columns: 1fr; }
     .banner { aspect-ratio: 16 / 10; }
 
     /* Le menu ne se replie que si le JavaScript est actif */
