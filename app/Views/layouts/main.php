@@ -20,5 +20,8 @@
     </main>
 
     <?= $this->include('layouts/partials/footer') ?>
+
+    <?= $this->include('layouts/partials/cookies') ?>
+    <script src="<?= base_url('assets/js/cookies.js') ?>" defer></script>
 </body>
 </html>

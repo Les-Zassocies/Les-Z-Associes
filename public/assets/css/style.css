@@ -269,3 +269,35 @@ h2 { font-size: var(--title-2); }
 /* Mini-galerie d'une mission (KAN-37) */
 .galerie-mission { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--space-m); margin: var(--space-m) 0; }
 .galerie-mission img { width: 100%; height: 160px; object-fit: cover; }
+
+/* Bandeau de consentement aux cookies (KAN-46) */
+.cookies-bandeau {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 1000;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    padding: var(--space-s) var(--space-m);
+    background: var(--surface);
+    border-top: 2px solid var(--border);
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, .12);
+}
+.cookies-bandeau[hidden] { display: none; }
+.cookies-bandeau__texte { flex: 1 1 320px; font-size: var(--text-small); color: var(--ink); }
+.cookies-bandeau__texte p { margin: 0; }
+.cookies-bandeau__actions { display: flex; gap: var(--space-s); }
+.cookies-bandeau__btn {
+    padding: .5rem 1rem;
+    border-radius: var(--radius-btn);
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.cookies-bandeau__btn--accepter { background: var(--yellow); border-color: var(--yellow); color: var(--black); }
