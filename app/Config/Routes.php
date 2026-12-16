@@ -23,6 +23,12 @@ $routes->group('adherer', static function (RouteCollection $routes): void {
     $routes->post('', 'Adhesion::envoyer');
 });
 
+// Devenir bénévole (KAN-21) avec consentement à la diffusion des photos (KAN-47). CSRF global (KAN-44).
+$routes->group('benevole', static function (RouteCollection $routes): void {
+    $routes->get('', 'Benevole::index');
+    $routes->post('', 'Benevole::envoyer');
+});
+
 // Newsletter (KAN-56). Protection CSRF assurée globalement (KAN-44).
 $routes->group('newsletter', static function (RouteCollection $routes): void {
     $routes->get('', 'Newsletter::index');
