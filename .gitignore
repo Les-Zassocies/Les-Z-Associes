@@ -10,3 +10,12 @@ CLAUDE.md
 
 # environnement
 .env
+
+# La CI doit rester versionnée
+!.github
+!.github/workflows/*.yml
+
+# Dépendances et caches
+vendor/
+build/
+.php-cs-fixer.cache
