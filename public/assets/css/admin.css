@@ -1,0 +1,108 @@
+/* Styles de l'espace d'administration — palette noir / jaune (CDC §6). */
+:root {
+    --noir: #111111;
+    --jaune: #f5c518;
+    --gris: #f4f4f4;
+    --rouge: #c0392b;
+    --vert: #1e824c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body.admin {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--noir);
+    background: var(--gris);
+}
+
+.admin-entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    background: var(--noir);
+    color: var(--jaune);
+}
+
+.admin-logo {
+    font-weight: 700;
+    color: var(--jaune);
+    text-decoration: none;
+}
+
+.admin-nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.admin-utilisateur {
+    color: #fff;
+}
+
+.admin-contenu {
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.admin-bouton {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    background: var(--jaune);
+    color: var(--noir);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.admin-bouton-principal {
+    width: 100%;
+    font-size: 1rem;
+}
+
+.formulaire {
+    max-width: 380px;
+}
+
+.champ {
+    margin-bottom: 1rem;
+}
+
+.champ label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+}
+
+.champ input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.alerte {
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+.alerte-erreur {
+    background: #fdecea;
+    color: var(--rouge);
+    border: 1px solid var(--rouge);
+}
+
+.alerte-succes {
+    background: #eafaf1;
+    color: var(--vert);
+    border: 1px solid var(--vert);
+}

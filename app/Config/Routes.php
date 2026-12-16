@@ -8,3 +8,21 @@ $routes->get('association', 'Home::association');
 $routes->get('actions', 'Mission::index');
 // 9 chiffres au plus : reste dans les limites d'un identifiant en base
 $routes->get('actions/([0-9]{1,9})', 'Mission::detail/$1');
+
+/*
+ * Espace d'administration (KAN-35).
+ * Les routes de connexion sont publiques ; le reste de l'espace est protégé
+ * par le filtre « auth » (voir app/Config/Filters.php et App\Filters\AuthFilter).
+ */
+$routes->group('admin', static function (RouteCollection $routes): void {
+    // Authentification (accessible sans être connecté).
+    $routes->get('connexion', 'Admin\Auth::connexion');
+    $routes->post('connexion', 'Admin\Auth::traiterConnexion');
+    $routes->get('deconnexion', 'Admin\Auth::deconnexion');
+
+    // Zone protégée : nécessite une session admin active.
+    $routes->group('', ['filter' => 'auth'], static function (RouteCollection $routes): void {
+        $routes->get('', 'Admin\TableauBord::index');
+        $routes->get('tableau-de-bord', 'Admin\TableauBord::index');
+    });
+});
