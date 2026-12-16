@@ -189,3 +189,10 @@ h2 { font-size: var(--title-2); }
     .js .menu.is-open { display: block; }
     .js .menu ul { flex-direction: column; align-items: flex-start; }
 }
+
+@media (max-width: 600px) {
+    .container { width: calc(100% - 2rem); }
+    .header-inner { gap: .5rem; }
+    .logo { gap: .4rem; padding-inline: .5rem; font-size: 1.15rem; }
+    .footer-top { gap: var(--space-m); }
+}
