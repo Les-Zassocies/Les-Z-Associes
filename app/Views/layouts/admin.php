@@ -12,6 +12,8 @@
 
         <?php if (session()->get('estConnecte')) : ?>
             <nav class="admin-nav">
+                <a class="admin-lien" href="<?= site_url('admin') ?>">Tableau de bord</a>
+                <a class="admin-lien" href="<?= site_url('admin/actualites') ?>">Actualités</a>
                 <span class="admin-utilisateur"><?= esc(session()->get('nom')) ?></span>
                 <a class="admin-bouton" href="<?= site_url('admin/deconnexion') ?>">Déconnexion</a>
             </nav>

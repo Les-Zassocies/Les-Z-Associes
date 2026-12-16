@@ -4,7 +4,15 @@
 <section class="admin-tableau-bord">
     <h1>Tableau de bord</h1>
     <p>Bienvenue, <?= esc(session()->get('nom')) ?>.</p>
-    <p>Les rubriques de gestion (actualités, photos des missions, textes et
+
+    <div class="admin-cartes">
+        <a class="admin-carte" href="<?= site_url('admin/actualites') ?>">
+            <h2>Actualités</h2>
+            <p>Créer, modifier et supprimer les actualités du site.</p>
+        </a>
+    </div>
+
+    <p>Les autres rubriques de gestion (photos des missions, textes et
        événements) seront accessibles depuis cet espace.</p>
 </section>
 <?= $this->endSection() ?>
