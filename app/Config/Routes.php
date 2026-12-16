@@ -8,6 +8,7 @@ $routes->get('association', 'Home::association');
 $routes->get('actions', 'Mission::index');
 // 9 chiffres au plus : reste dans les limites d'un identifiant en base
 $routes->get('actions/([0-9]{1,9})', 'Mission::detail/$1');
+$routes->get('actualites', 'Actualite::index');
 
 /*
  * Espace d'administration (KAN-35).
