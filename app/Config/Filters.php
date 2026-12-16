@@ -74,12 +74,12 @@ class Filters extends BaseFilters
      */
     public array $globals = [
         'before' => [
-            // 'honeypot',
-            // 'csrf',
-            // 'invalidchars',
+            'honeypot',     // Anti-spam : rejette les soumissions au champ piège rempli (KAN-44)
+            'csrf',         // Protection CSRF sur toutes les requêtes POST/PUT/PATCH/DELETE (KAN-44)
+            'invalidchars', // Rejet des caractères de contrôle invalides dans les entrées (KAN-44)
         ],
         'after' => [
-            // 'honeypot',
+            'honeypot', // Injecte le champ piège dans les formulaires des réponses (KAN-44)
             // 'secureheaders',
         ],
     ];

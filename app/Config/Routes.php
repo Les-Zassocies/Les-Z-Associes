@@ -10,14 +10,14 @@ $routes->get('actions', 'Mission::index');
 $routes->get('actions/([0-9]{1,9})', 'Mission::detail/$1');
 $routes->get('actualites', 'Actualite::index');
 
-// Adhésion en ligne (KAN-53)
-$routes->group('adherer', ['filter' => 'csrf'], static function (RouteCollection $routes): void {
+// Adhésion en ligne (KAN-53). Protection CSRF assurée globalement (KAN-44).
+$routes->group('adherer', static function (RouteCollection $routes): void {
     $routes->get('', 'Adhesion::index');
     $routes->post('', 'Adhesion::envoyer');
 });
 
-// Newsletter (KAN-56)
-$routes->group('newsletter', ['filter' => 'csrf'], static function (RouteCollection $routes): void {
+// Newsletter (KAN-56). Protection CSRF assurée globalement (KAN-44).
+$routes->group('newsletter', static function (RouteCollection $routes): void {
     $routes->get('', 'Newsletter::index');
     $routes->post('', 'Newsletter::inscrire');
     $routes->get('desinscription', 'Newsletter::pageDesinscription');
@@ -28,8 +28,9 @@ $routes->group('newsletter', ['filter' => 'csrf'], static function (RouteCollect
  * Espace d'administration (KAN-35).
  * Les routes de connexion sont publiques ; le reste de l'espace est protégé
  * par le filtre « auth » (voir app/Config/Filters.php et App\Filters\AuthFilter).
+ * Protection CSRF assurée globalement (KAN-44).
  */
-$routes->group('admin', ['filter' => 'csrf'], static function (RouteCollection $routes): void {
+$routes->group('admin', static function (RouteCollection $routes): void {
     // Authentification (accessible sans être connecté).
     $routes->get('connexion', 'Admin\Auth::connexion');
     $routes->post('connexion', 'Admin\Auth::traiterConnexion');
