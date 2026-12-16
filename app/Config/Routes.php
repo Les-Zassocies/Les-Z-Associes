@@ -29,7 +29,7 @@ $routes->group('newsletter', ['filter' => 'csrf'], static function (RouteCollect
  * Les routes de connexion sont publiques ; le reste de l'espace est protégé
  * par le filtre « auth » (voir app/Config/Filters.php et App\Filters\AuthFilter).
  */
-$routes->group('admin', static function (RouteCollection $routes): void {
+$routes->group('admin', ['filter' => 'csrf'], static function (RouteCollection $routes): void {
     // Authentification (accessible sans être connecté).
     $routes->get('connexion', 'Admin\Auth::connexion');
     $routes->post('connexion', 'Admin\Auth::traiterConnexion');
@@ -39,6 +39,15 @@ $routes->group('admin', static function (RouteCollection $routes): void {
     $routes->group('', ['filter' => 'auth'], static function (RouteCollection $routes): void {
         $routes->get('', 'Admin\TableauBord::index');
         $routes->get('tableau-de-bord', 'Admin\TableauBord::index');
+
+        // CRUD des actualités (KAN-36). Mutations en POST uniquement.
+        $routes->get('actualites', 'Admin\Actualite::index');
+        $routes->get('actualites/ajouter', 'Admin\Actualite::ajouter');
+        $routes->post('actualites/ajouter', 'Admin\Actualite::creer');
+        $routes->get('actualites/([0-9]{1,9})/modifier', 'Admin\Actualite::modifier/$1');
+        $routes->post('actualites/([0-9]{1,9})/modifier', 'Admin\Actualite::mettreAJour/$1');
+        $routes->get('actualites/([0-9]{1,9})/supprimer', 'Admin\Actualite::confirmerSuppression/$1');
+        $routes->post('actualites/([0-9]{1,9})/supprimer', 'Admin\Actualite::supprimer/$1');
 
         $routes->get('adhesions', 'Admin\Adhesion::index');
         $routes->get('adhesions/export', 'Admin\Adhesion::exporter');
