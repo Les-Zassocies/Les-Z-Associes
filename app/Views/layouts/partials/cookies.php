@@ -15,7 +15,7 @@
             Seuls des cookies strictement nécessaires (session, sécurité) et une
             préférence d'affichage (thème clair/sombre, conservée localement dans
             votre navigateur) sont employés. En savoir plus dans notre
-            <a href="<?= site_url('politique-confidentialite') ?>">politique de confidentialité</a>.
+            <a href="<?= site_url('confidentialite') ?>">politique de confidentialité</a>.
         </p>
     </div>
     <div class="cookies-bandeau__actions">
