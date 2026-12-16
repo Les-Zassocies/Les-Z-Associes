@@ -10,6 +10,10 @@ $routes->get('actions', 'Mission::index');
 $routes->get('actions/([0-9]{1,9})', 'Mission::detail/$1');
 $routes->get('actualites', 'Actualite::index');
 
+// Pages légales / RGPD (KAN-45)
+$routes->get('mentions-legales', 'Legal::mentions');
+$routes->get('confidentialite', 'Legal::confidentialite');
+
 // Adhésion en ligne (KAN-53)
 $routes->group('adherer', ['filter' => 'csrf'], static function (RouteCollection $routes): void {
     $routes->get('', 'Adhesion::index');
