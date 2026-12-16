@@ -1,0 +1,65 @@
+<?php
+
+namespace Config;
+
+use CodeIgniter\Config\BaseConfig;
+
+/**
+ * Textes de la page de présentation de l'association (KAN-23).
+ *
+ * Emplacement unique : modifier ce fichier suffit à mettre la page à jour.
+ * À relier à l'espace d'administration avec KAN-38.
+ */
+class Association extends BaseConfig
+{
+    public string $nom          = 'Les Z’Associés';
+    public string $introduction = 'Au Havre, nous nous rassemblons autour de la solidarité.';
+
+    public string $titreHistoire = "Derrière les actions,\nune histoire à partager.";
+
+    /**
+     * Paragraphes sur l'histoire, la création et les origines.
+     *
+     * @var list<string>
+     */
+    public array $paragraphesHistoire = [
+        'Les Z’Associés est une association humanitaire basée au Havre.',
+        'Autour de collectes, de distributions et d’actions de solidarité, elle réunit des bénévoles, des donateurs et des partenaires.',
+        // TODO : ajouter la date de création et les premières actions quand l'association les aura fournies.
+    ];
+
+    /**
+     * @var list<array{titre: string, texte: string}>
+     */
+    public array $valeurs = [
+        ['titre' => 'Humanité', 'texte' => 'Placer les personnes et leurs besoins au cœur de nos actions.'],
+        ['titre' => 'Solidarité', 'texte' => 'Partager ce que l’on peut et avancer ensemble.'],
+        ['titre' => 'Engagement', 'texte' => 'Transformer une envie d’aider en gestes concrets.'],
+    ];
+
+    public string $introductionObjectifs = 'Agir, informer et rassembler autour de la solidarité.';
+
+    /**
+     * TODO : proposition inspirée du cahier des charges, à valider par l'association.
+     *
+     * @var list<array{titre: string, texte: string}>
+     */
+    public array $objectifs = [
+        ['titre' => 'Agir', 'texte' => 'Mener des actions humanitaires, des collectes et des distributions.'],
+        ['titre' => 'Sensibiliser', 'texte' => 'Informer le public et faire connaître nos missions.'],
+        ['titre' => 'Rassembler', 'texte' => 'Réunir bénévoles, donateurs et partenaires autour de nos projets.'],
+    ];
+
+    public string $introductionRemerciements = 'Merci aux bénévoles, aux partenaires et à tous nos soutiens.';
+
+    /**
+     * @var list<array{titre: string, texte: string}>
+     */
+    public array $remerciements = [
+        ['titre' => 'Les bénévoles', 'texte' => 'Du temps, de l’énergie et des idées au service des autres.'],
+        ['titre' => 'Les partenaires', 'texte' => 'Des soutiens précieux pour faire avancer nos projets.'],
+        ['titre' => 'Les contributeurs', 'texte' => 'Chaque aide mérite d’être reconnue et remerciée.'],
+    ];
+
+    public string $titreActions = 'Nos valeurs prennent vie sur le terrain.';
+}
