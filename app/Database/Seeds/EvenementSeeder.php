@@ -12,14 +12,21 @@ class EvenementSeeder extends Seeder
 {
     public function run(): void
     {
-        $evenementModel = new EvenementModel();
-
         // Ne rien ajouter si des événements existent déjà
-        if ($evenementModel->countAllResults() > 0) {
-            return;
+        if ((new EvenementModel())->countAllResults() === 0) {
+            $this->ajouterEvenements();
         }
 
-        $evenementModel->insertBatch([
+        // Compte rendu d'exemple (KAN-31), sans écraser un texte déjà saisi
+        $this->db->table('evenements')
+            ->where('titre', 'Collecte solidaire')
+            ->where('compte_rendu', null)
+            ->update(['compte_rendu' => "Texte d’exemple : des bénévoles ont collecté et trié des produits essentiels.\n\nL’association remplacera ce texte par son compte rendu."]);
+    }
+
+    private function ajouterEvenements(): void
+    {
+        (new EvenementModel())->insertBatch([
             [
                 'titre'          => 'Collecte solidaire',
                 'resume'         => 'Collecte de produits essentiels au Havre.',

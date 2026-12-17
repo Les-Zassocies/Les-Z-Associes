@@ -12,7 +12,7 @@ class EvenementModel extends Model
     protected $table         = 'evenements';
     protected $primaryKey    = 'id';
     protected $returnType    = 'array';
-    protected $allowedFields = ['titre', 'resume', 'date_evenement', 'image'];
+    protected $allowedFields = ['titre', 'resume', 'date_evenement', 'image', 'compte_rendu'];
     protected $useTimestamps = true;
 
     // Validation appliquée automatiquement aux insert()/update() (KAN-38).
@@ -20,6 +20,7 @@ class EvenementModel extends Model
         'titre'          => 'required|max_length[150]',
         'resume'         => 'required|max_length[255]',
         'date_evenement' => 'required|valid_date[Y-m-d]',
+        'compte_rendu'   => 'permit_empty|max_length[5000]',
     ];
 
     protected $validationMessages = [
@@ -34,6 +35,9 @@ class EvenementModel extends Model
         'date_evenement' => [
             'required'   => "La date de l'événement est obligatoire.",
             'valid_date' => "La date de l'événement doit être une date valide (AAAA-MM-JJ).",
+        ],
+        'compte_rendu' => [
+            'max_length' => 'Le compte rendu ne doit pas dépasser 5000 caractères.',
         ],
     ];
 
@@ -59,6 +63,32 @@ class EvenementModel extends Model
 
         // Une place est gardée pour l'événement qui vient de passer
         return [...array_reverse($passes), ...array_slice($aVenir, 0, $limite - count($passes))];
+    }
+
+    /**
+     * Retourne les événements à venir, du plus proche au plus lointain. Le jour même compte.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function listerAVenir(string $aujourdhui): array
+    {
+        return $this->where('date_evenement >=', $aujourdhui)
+            ->orderBy('date_evenement')
+            ->orderBy('id')
+            ->findAll();
+    }
+
+    /**
+     * Retourne une page d'événements passés, du plus récent au plus ancien.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function paginerPasses(string $aujourdhui, int $parPage = 6): array
+    {
+        return $this->where('date_evenement <', $aujourdhui)
+            ->orderBy('date_evenement', 'DESC')
+            ->orderBy('id', 'DESC')
+            ->paginate($parPage);
     }
 
     /**
