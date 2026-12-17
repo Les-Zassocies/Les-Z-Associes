@@ -35,6 +35,11 @@
             <textarea id="resume" name="resume" rows="4" maxlength="255" required><?= esc(old('resume', $evenement['resume'] ?? '', false)) ?></textarea>
         </div>
 
+        <div class="champ">
+            <label for="compte_rendu">Compte rendu (facultatif, affiché une fois l’événement passé)</label>
+            <textarea id="compte_rendu" name="compte_rendu" rows="8" maxlength="5000"><?= esc(old('compte_rendu', $evenement['compte_rendu'] ?? '', false)) ?></textarea>
+        </div>
+
         <div class="admin-form-actions">
             <button type="submit" class="admin-bouton admin-bouton-principal">Enregistrer</button>
             <a class="admin-bouton admin-bouton-secondaire" href="<?= site_url('admin/evenements') ?>">Annuler</a>

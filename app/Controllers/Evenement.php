@@ -4,27 +4,46 @@ namespace App\Controllers;
 
 use App\Models\EvenementModel;
 use App\Models\InscriptionModel;
+use App\Models\PhotoEvenementModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\RedirectResponse;
 use DateTimeImmutable;
 use DateTimeZone;
 
 /**
- * Page publique d'un événement et inscription des visiteurs (KAN-55).
+ * Pages publiques des événements : inscription des visiteurs (KAN-55) et comptes rendus (KAN-31).
  */
 class Evenement extends BaseController
 {
     protected $helpers = ['url', 'form'];
 
+    /**
+     * Affiche les événements à venir, puis les événements passés.
+     */
+    public function index(): string
+    {
+        $modele = new EvenementModel();
+
+        return view('pages/evenements', [
+            'title'       => 'Nos événements',
+            'description' => 'Les événements à venir et les comptes rendus de l’association Les Z’Associés, au Havre.',
+            'aVenir'      => $modele->listerAVenir($this->aujourdhui()),
+            'passes'      => $modele->paginerPasses($this->aujourdhui()),
+            'pager'       => $modele->pager,
+        ]);
+    }
+
     public function detail(int $idEvenement): string
     {
         $evenement = $this->trouverOuEchouer($idEvenement);
+        $ouvert    = $this->inscriptionOuverte($evenement);
 
         return view('pages/evenement_detail', [
             'title'       => $evenement['titre'],
             'description' => $evenement['resume'],
             'evenement'   => $evenement,
-            'ouvert'      => $this->inscriptionOuverte($evenement),
+            'ouvert'      => $ouvert,
+            'photos'      => $ouvert ? [] : (new PhotoEvenementModel())->pourEvenement($idEvenement),
         ]);
     }
 
@@ -72,9 +91,12 @@ class Evenement extends BaseController
      */
     private function inscriptionOuverte(array $evenement): bool
     {
-        $aujourdhui = new DateTimeImmutable('today', new DateTimeZone('Europe/Paris'));
+        return $evenement['date_evenement'] >= $this->aujourdhui();
+    }
 
-        return $evenement['date_evenement'] >= $aujourdhui->format('Y-m-d');
+    private function aujourdhui(): string
+    {
+        return (new DateTimeImmutable('today', new DateTimeZone('Europe/Paris')))->format('Y-m-d');
     }
 
     /**

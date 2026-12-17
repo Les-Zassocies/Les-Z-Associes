@@ -15,7 +15,10 @@ $titreMois          = ucfirst(Time::parse($calendrier->premierJour->format('Y-m-
 </section>
 
 <section class="container section" aria-labelledby="titre-evenements">
-    <h2 id="titre-evenements">Événements</h2>
+    <div class="section-head">
+        <h2 id="titre-evenements">Événements</h2>
+        <a class="btn btn-primary" href="<?= site_url('evenements') ?>">Voir tous les événements</a>
+    </div>
     <?php if ($evenements === []) : ?>
         <p class="empty">Aucun événement pour le moment.</p>
     <?php else : ?>
@@ -26,7 +29,8 @@ $titreMois          = ucfirst(Time::parse($calendrier->premierJour->format('Y-m-
                         <li class="event" data-a-venir="<?= $evenement['date_evenement'] >= $aujourdhui ? '1' : '0' ?>">
                             <img src="<?= esc(base_url($evenement['image'] ?: 'assets/img/solidarite.jpg'), 'attr') ?>" alt="">
                             <div class="event-body">
-                                <time datetime="<?= esc($evenement['date_evenement'], 'attr') ?>"><?= esc(Time::parse($evenement['date_evenement'], null, 'fr_FR')->toLocalizedString('d MMMM yyyy')) ?></time>
+                                <time datetime="<?= esc($evenement['date_evenement'], 'attr') ?>"><?= esc(Time::parse($evenement['date_evenement'], null, 'fr_FR')->toLocalizedString('d MMMM yyyy')) ?></time><?= $evenement['date_evenement'] < $aujourdhui ? ' · Passé' : '' ?>
+
                                 <h3><a href="<?= site_url('evenements/' . $evenement['id']) ?>"><?= esc($evenement['titre']) ?></a></h3>
                                 <p><?= esc($evenement['resume']) ?></p>
                             </div>
