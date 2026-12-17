@@ -12,7 +12,6 @@ $colonnes = [
     ],
     'Rester en lien' => [
         'contact'    => 'Nous contacter',
-        'connexion'  => 'Espace adhérent',
         'evenements' => 'Nos événements',
         'newsletter' => 'Newsletter',
     ],
