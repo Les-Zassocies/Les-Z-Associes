@@ -73,10 +73,10 @@
         <h2>Remerciements</h2>
         <p class="lead"><?= esc($textes['association.introductionRemerciements'] ?? $association->introductionRemerciements) ?></p>
         <div class="cards">
-            <?php foreach ($association->remerciements as $remerciement) : ?>
+            <?php foreach ($association->remerciements as $cle => $remerciement) : ?>
                 <article class="card">
                     <h3><?= esc($remerciement['titre']) ?></h3>
-                    <p><?= esc($remerciement['texte']) ?></p>
+                    <p class="multiline"><?= esc($textes['association.remerciements.' . $cle] ?? $remerciement['texte']) ?></p>
                 </article>
             <?php endforeach ?>
         </div>

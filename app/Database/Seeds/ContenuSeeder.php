@@ -52,6 +52,14 @@ class ContenuSeeder extends Seeder
             ],
         ];
 
+        foreach ($association->remerciements as $cle => $remerciement) {
+            $contenus[] = [
+                'cle'     => 'association.remerciements.' . $cle,
+                'libelle' => 'Présentation — remerciements : ' . $remerciement['titre'],
+                'valeur'  => $remerciement['texte'],
+            ];
+        }
+
         $table = $this->db->table('contenus');
         $date  = date('Y-m-d H:i:s');
 

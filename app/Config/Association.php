@@ -55,12 +55,14 @@ class Association extends BaseConfig
     public string $introductionRemerciements = 'Merci aux bénévoles, aux partenaires et à tous nos soutiens.';
 
     /**
-     * @var list<array{titre: string, texte: string}>
+     * Textes par défaut : ils se modifient dans l'administration, « Textes du site » (KAN-25).
+     *
+     * @var array<string, array{titre: string, texte: string}>
      */
     public array $remerciements = [
-        ['titre' => 'Les bénévoles', 'texte' => 'Du temps, de l’énergie et des idées au service des autres.'],
-        ['titre' => 'Les partenaires', 'texte' => 'Des soutiens précieux pour faire avancer nos projets.'],
-        ['titre' => 'Les contributeurs', 'texte' => 'Chaque aide mérite d’être reconnue et remerciée.'],
+        'benevoles' => ['titre' => 'Les bénévoles', 'texte' => 'Du temps, de l’énergie et des idées au service des autres.'],
+        'partenaires' => ['titre' => 'Les partenaires', 'texte' => 'Des soutiens précieux pour faire avancer nos projets.'],
+        'contributeurs' => ['titre' => 'Les contributeurs', 'texte' => 'Chaque aide mérite d’être reconnue et remerciée.'],
     ];
 
     public string $titreActions = 'Nos valeurs prennent vie sur le terrain.';
