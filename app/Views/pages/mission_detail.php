@@ -23,16 +23,24 @@ foreach (array_filter([$mission['date_debut'], $mission['date_fin']]) as $date) 
             <h2>La mission</h2>
             <p class="multiline"><?= esc($mission['description'] ?: 'La description de cette mission sera bientôt ajoutée.') ?></p>
 
-            <?php $photos = $photos ?? []; ?>
-            <?php if ($photos !== []) : ?>
-                <h2>En images</h2>
+            <h2>En images</h2>
+            <?php if ($photos === []) : ?>
+                <p>Les photos de cette mission seront bientôt ajoutées.</p>
+            <?php else : ?>
                 <div class="galerie-mission">
-                    <?php foreach ($photos as $photo) : ?>
-                        <img class="rounded" src="<?= base_url($photo['chemin']) ?>"
-                             alt="<?= esc($photo['nom_original'] ?? $mission['titre']) ?>">
-                    <?php endforeach; ?>
+                    <?php foreach ($photos as $position => $photo) : ?>
+                        <a href="<?= esc(base_url($photo['chemin']), 'attr') ?>"><span class="sr-only">Agrandir : </span><img class="rounded" src="<?= esc(base_url($photo['chemin']), 'attr') ?>" alt="<?= esc($photo['description'] ?: $mission['titre'] . ', photo ' . ($position + 1), 'attr') ?>" loading="lazy"></a>
+                    <?php endforeach ?>
                 </div>
-            <?php endif; ?>
+                <dialog class="visionneuse" aria-label="Photos de la mission">
+                    <button class="visionneuse-fermer" type="button"><span class="sr-only">Fermer</span><span aria-hidden="true">×</span></button>
+                    <img src="data:," alt="">
+                    <p class="visionneuse-compteur" aria-live="polite"></p>
+                    <button class="carrousel-fleche carrousel-avant" type="button" data-sens="-1"><span class="sr-only">Photo précédente</span><span aria-hidden="true">‹</span></button>
+                    <button class="carrousel-fleche carrousel-apres" type="button" data-sens="1"><span class="sr-only">Photo suivante</span><span aria-hidden="true">›</span></button>
+                </dialog>
+                <script src="<?= base_url('assets/js/galerie.js') ?>" defer></script>
+            <?php endif ?>
         </div>
 
         <aside class="mission-info" aria-labelledby="titre-info">
