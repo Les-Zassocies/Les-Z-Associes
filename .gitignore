@@ -31,3 +31,6 @@ writable/cache/*
 !writable/cache/index.html
 writable/debugbar/*
 !writable/debugbar/index.html
+
+# Photos envoyées depuis l'administration
+public/assets/uploads/

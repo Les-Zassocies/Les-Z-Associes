@@ -9,6 +9,7 @@ $routes->get('actions', 'Mission::index');
 // 9 chiffres au plus : reste dans les limites d'un identifiant en base
 $routes->get('actions/([0-9]{1,9})', 'Mission::detail/$1');
 $routes->get('actualites', 'Actualite::index');
+$routes->get('evenements', 'Evenement::index');
 $routes->get('evenements/([0-9]{1,9})', 'Evenement::detail/$1');
 // Inscription à un événement (KAN-55)
 $routes->post('evenements/([0-9]{1,9})', 'Evenement::inscrire/$1');
@@ -79,6 +80,11 @@ $routes->group('admin', static function (RouteCollection $routes): void {
         $routes->post('evenements/([0-9]{1,9})/modifier', 'Admin\Evenement::mettreAJour/$1');
         $routes->get('evenements/([0-9]{1,9})/supprimer', 'Admin\Evenement::confirmerSuppression/$1');
         $routes->post('evenements/([0-9]{1,9})/supprimer', 'Admin\Evenement::supprimer/$1');
+
+        // Photos des comptes rendus (KAN-31). Téléversement et suppression en POST.
+        $routes->get('evenements/([0-9]{1,9})/photos', 'Admin\EvenementPhoto::gerer/$1');
+        $routes->post('evenements/([0-9]{1,9})/photos', 'Admin\EvenementPhoto::televerser/$1');
+        $routes->post('evenements/([0-9]{1,9})/photos/([0-9]{1,9})/supprimer', 'Admin\EvenementPhoto::supprimer/$1/$2');
 
         // Inscriptions aux événements (KAN-55)
         $routes->get('evenements/([0-9]{1,9})/inscriptions', 'Admin\Inscription::index/$1');

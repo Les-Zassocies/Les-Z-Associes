@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use App\Models\EvenementModel;
+use App\Models\PhotoEvenementModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use CodeIgniter\HTTP\RedirectResponse;
 
@@ -126,6 +127,14 @@ class Evenement extends BaseController
     {
         $modele = new EvenementModel();
         $this->trouverOuEchouer($id);
+
+        // Les fichiers des photos ne doivent pas rester en ligne (KAN-31)
+        $photoModel = new PhotoEvenementModel();
+
+        foreach ($photoModel->pourEvenement($id) as $photo) {
+            $photoModel->supprimerAvecFichier($photo);
+        }
+
         $modele->delete($id);
 
         return redirect()->to(site_url('admin/evenements'))
@@ -143,6 +152,7 @@ class Evenement extends BaseController
             'titre'          => (string) $this->request->getPost('titre'),
             'resume'         => (string) $this->request->getPost('resume'),
             'date_evenement' => (string) $this->request->getPost('date_evenement'),
+            'compte_rendu'   => trim((string) $this->request->getPost('compte_rendu')),
         ];
     }
 
