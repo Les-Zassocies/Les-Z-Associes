@@ -83,6 +83,10 @@ class MissionPhoto extends BaseController
                 'ext_in[photos,jpg,jpeg,png,webp]',
                 'max_size[photos,3072]',
             ],
+            'description' => [
+                'rules'  => 'permit_empty|string|max_length[255]',
+                'errors' => ['max_length' => 'La description ne doit pas dépasser 255 caractères.'],
+            ],
         ];
 
         if (! $this->validate($regles)) {
@@ -96,8 +100,10 @@ class MissionPhoto extends BaseController
             mkdir($dossier, 0755, true);
         }
 
-        $photos = new PhotoModel();
-        $nombre = 0;
+        $photos      = new PhotoModel();
+        $nombre      = 0;
+        $description = $requete->getPost('description');
+        $description = is_string($description) ? trim($description) : '';
 
         foreach ($requete->getFileMultiple('photos') ?? [] as $fichier) {
             if (! $fichier instanceof UploadedFile || ! $fichier->isValid() || $fichier->hasMoved()) {
@@ -112,6 +118,7 @@ class MissionPhoto extends BaseController
                 'mission_id'   => $idMission,
                 'chemin'       => self::DOSSIER . '/' . $nouveauNom,
                 'nom_original' => $nomOriginal,
+                'description'  => $description !== '' ? $description : null,
             ]);
             $nombre++;
         }

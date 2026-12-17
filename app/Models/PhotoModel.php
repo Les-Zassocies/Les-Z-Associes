@@ -12,7 +12,7 @@ class PhotoModel extends Model
     protected $table         = 'photos';
     protected $primaryKey    = 'id';
     protected $returnType    = 'array';
-    protected $allowedFields = ['mission_id', 'chemin', 'nom_original'];
+    protected $allowedFields = ['mission_id', 'chemin', 'nom_original', 'description'];
     protected $useTimestamps = true;
 
     /**
