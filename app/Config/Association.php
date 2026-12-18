@@ -80,6 +80,9 @@ class Association extends BaseConfig
     /** @var array<string, string> Nom du réseau => adresse du profil */
     public array $reseaux = ['Instagram' => '', 'Facebook' => '', 'TikTok' => ''];
 
+    /** Page de cagnotte en ligne (Cotizup, etc.) vers laquelle la page de don renvoie. Modifiable dans l'administration ; vide = aucun lien. */
+    public string $lienCagnotte = 'https://www.cotizup.com/@les-zassocies/leszassocies76-fr/donate';
+
     /** @var array<string, string> Nom du réseau => logo (chemin dans public/). Sans logo, le nom seul est affiché. */
     public array $logosReseaux = [
         'Instagram' => 'assets/img/instagram.png',
@@ -114,7 +117,7 @@ class Association extends BaseConfig
             return;
         }
 
-        foreach (['email', 'telephone', 'adresse'] as $champ) {
+        foreach (['email', 'telephone', 'adresse', 'lienCagnotte'] as $champ) {
             if (isset($reglages[$champ])) {
                 $this->{$champ} = $reglages[$champ];
             }

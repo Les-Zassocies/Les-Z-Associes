@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Models\DonModel;
 use CodeIgniter\HTTP\RedirectResponse;
+use Config\Association;
 
 /**
  * Page « Faire un don » et enregistrement des dons (KAN-48, KAN-49).
@@ -35,6 +36,7 @@ class Don extends BaseController
             'title'       => 'Faire un don',
             'description' => 'Soutenir financièrement les actions de l’association Les Z’Associés, au Havre.',
             'montants'    => self::MONTANTS,
+            'lienCagnotte' => config(Association::class)->lienCagnotte,
             'minEuros'    => DonModel::MONTANT_MIN / 100,
             'maxEuros'    => DonModel::MONTANT_MAX / 100,
             'erreurs'     => $erreurs,

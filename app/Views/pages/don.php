@@ -30,7 +30,11 @@
     <h2>Questions fréquentes</h2>
     <details class="don-faq">
         <summary>Mon paiement est-il pris en ligne ?</summary>
-        <p>Pas pour le moment. Votre don est enregistré, puis l’association vous contacte pour le finaliser.</p>
+        <?php if ($lienCagnotte !== '') : ?>
+            <p>Pas directement sur ce site. Une fois votre don enregistré, vous êtes invité à le régler sur la cagnotte de l’association.</p>
+        <?php else : ?>
+            <p>Pas pour le moment. Votre don est enregistré, puis l’association vous contacte pour le finaliser.</p>
+        <?php endif ?>
     </details>
     <details class="don-faq">
         <summary>Puis-je obtenir un reçu fiscal ?</summary>

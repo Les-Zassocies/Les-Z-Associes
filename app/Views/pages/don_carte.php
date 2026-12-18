@@ -2,7 +2,7 @@
 /**
  * Carte de don posée à droite de la bannière (KAN-48, KAN-49).
  *
- * Variables : $montants, $minEuros, $maxEuros, $erreurs, $merci, $etape.
+ * Variables : $montants, $minEuros, $maxEuros, $erreurs, $merci, $etape, $lienCagnotte.
  * Le contenu change d'étape en étape avec JavaScript ; sans JavaScript, toutes les étapes sont affichées.
  */
 
@@ -25,7 +25,12 @@ $erreur = static fn (string $champ): string => (string) ($erreurs[$champ] ?? '')
         <?php if ($merci !== null) : ?>
             <div class="don-merci" tabindex="-1">
                 <h2>Merci <?= esc($merci['prenom']) ?> !</h2>
-                <p>Votre don de <strong><?= esc($merci['montant']) ?></strong> est bien enregistré. L’association vous contactera pour le finaliser.</p>
+                <?php if ($lienCagnotte !== '') : ?>
+                    <p>Votre don de <strong><?= esc($merci['montant']) ?></strong> est enregistré. Pour le régler, rendez-vous sur la cagnotte de l’association.</p>
+                    <a class="btn btn-primary" href="<?= esc($lienCagnotte, 'attr') ?>" target="_blank" rel="noopener noreferrer">Régler mon don<span class="sr-only"> (nouvel onglet)</span></a>
+                <?php else : ?>
+                    <p>Votre don de <strong><?= esc($merci['montant']) ?></strong> est bien enregistré. L’association vous contactera pour le finaliser.</p>
+                <?php endif ?>
                 <?php // Le paramètre force le rechargement : sans lui, le lien pointerait vers la même adresse que la page de remerciement ?>
                 <a class="btn btn-outline" href="<?= site_url('don') ?>?nouveau#don-formulaire">Faire un autre don</a>
             </div>
@@ -92,7 +97,11 @@ $erreur = static fn (string $champ): string => (string) ($erreurs[$champ] ?? '')
                 <fieldset class="don-panneau" data-don-panneau="3" data-titre="Vérifiez et validez">
                     <legend>Vérifiez et validez</legend>
                     <p class="don-recap" data-don-recap hidden></p>
-                    <p class="form-note">Aucun paiement n’est demandé maintenant : l’association vous recontacte pour finaliser votre don.</p>
+                    <?php if ($lienCagnotte !== '') : ?>
+                        <p class="form-note">Aucun paiement n’est pris sur ce site : une fois votre don enregistré, vous pourrez le régler sur la cagnotte de l’association.</p>
+                    <?php else : ?>
+                        <p class="form-note">Aucun paiement n’est demandé maintenant : l’association vous recontacte pour finaliser votre don.</p>
+                    <?php endif ?>
 
                     <label class="checkbox">
                         <input type="checkbox" name="consentement" value="1" required>

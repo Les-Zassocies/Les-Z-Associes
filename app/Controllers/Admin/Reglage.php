@@ -26,10 +26,17 @@ class Reglage extends BaseController
 
     private const REGLE_LIEN = 'permit_empty|max_length[255]|valid_url_strict[http,https]';
 
+    /** Cagnotte en ligne vers laquelle renvoie la page de don (KAN-48). */
+    private const REGLE_CAGNOTTE = ['lienCagnotte' => self::REGLE_LIEN];
+
     private const MESSAGES = [
         'email'     => ['valid_email' => 'L’adresse e-mail n’est pas valide.', 'max_length' => 'L’adresse e-mail est trop longue.'],
         'telephone' => ['regex_match' => 'Le numéro ne doit contenir que des chiffres, espaces, +, ( ), . ou -.', 'max_length' => 'Le numéro est trop long.'],
         'adresse'   => ['max_length' => 'L’adresse est trop longue (255 caractères maximum).'],
+        'lienCagnotte' => [
+            'valid_url_strict' => 'Le lien de la cagnotte doit être une adresse complète commençant par https://.',
+            'max_length'       => 'Le lien de la cagnotte est trop long.',
+        ],
     ];
 
     /**
@@ -54,18 +61,18 @@ class Reglage extends BaseController
         $association = config(Association::class);
         $reseaux     = array_keys($association->reseaux);
 
-        $regles   = self::REGLES;
+        $regles   = self::REGLES + self::REGLE_CAGNOTTE;
         $messages = self::MESSAGES;
         $valeurs  = [];
 
-        foreach (['email', 'telephone', 'adresse'] as $champ) {
+        foreach (['email', 'telephone', 'adresse', 'lienCagnotte'] as $champ) {
             $valeurs[$champ] = $this->lire($champ);
         }
 
         foreach ($reseaux as $i => $nom) {
             $champ            = 'reseau_' . $i;
             $regles[$champ]   = self::REGLE_LIEN;
-            $messages[$champ] = ['valid_url_strict' => 'Le lien ' . $nom . ' doit commencer par https://.', 'max_length' => 'Le lien ' . $nom . ' est trop long.'];
+            $messages[$champ] = ['valid_url_strict' => 'Le lien ' . $nom . ' doit être une adresse complète commençant par https://.', 'max_length' => 'Le lien ' . $nom . ' est trop long.'];
             $valeurs[$champ]  = $this->lire($champ);
         }
 
@@ -77,6 +84,7 @@ class Reglage extends BaseController
             'email'     => $valeurs['email'],
             'telephone' => $valeurs['telephone'],
             'adresse'   => $valeurs['adresse'],
+            'lienCagnotte' => $valeurs['lienCagnotte'],
         ];
 
         foreach ($reseaux as $i => $nom) {
