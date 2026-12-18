@@ -308,3 +308,118 @@ body.admin {
     background: #ffd400;
     color: #111;
 }
+
+/* Page « Coordonnées et réseaux sociaux » (KAN-61) */
+.admin-page-entete h1 {
+    margin: 0 0 0.4rem;
+    font-size: 1.6rem;
+}
+
+.admin-page-entete p {
+    max-width: 60ch;
+    margin: 0 0 1.5rem;
+    color: #555;
+    line-height: 1.5;
+}
+
+.admin-carte-formulaire {
+    max-width: 720px;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+}
+
+.admin-groupe {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.1rem 1.5rem;
+    margin: 0;
+    padding: 1.5rem;
+    border: 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.admin-groupe legend {
+    float: left;
+    width: 100%;
+    padding: 0;
+    margin-bottom: 0.2rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #555;
+}
+
+.admin-groupe legend + * {
+    clear: both;
+}
+
+.admin-groupe > * {
+    min-width: 0;
+}
+
+.admin-groupe .champ {
+    margin: 0;
+}
+
+.admin-groupe .champ-large,
+.admin-groupe .admin-aide {
+    grid-column: 1 / -1;
+}
+
+.admin-aide {
+    margin: -0.4rem 0 0;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.admin-carte-formulaire input:focus-visible,
+.admin-carte-formulaire .admin-bouton:focus-visible {
+    outline: 3px solid var(--jaune);
+    outline-offset: 1px;
+}
+
+.admin-carte-formulaire input:focus-visible {
+    border-color: var(--noir);
+}
+
+.champ-reseau {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+}
+
+.champ-reseau-corps {
+    flex: 1;
+    min-width: 0;
+}
+
+.champ-logo {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    margin-top: 1.55rem;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.champ-erreur input {
+    border-color: var(--rouge);
+}
+
+.champ-message {
+    margin: 0.3rem 0 0;
+    font-size: 0.9rem;
+    color: var(--rouge);
+}
+
+.admin-form-barre {
+    padding: 1rem 1.5rem;
+    background: #fafafa;
+    border-radius: 0 0 6px 6px;
+}
+
+.admin-form-barre .admin-bouton {
+    padding: 0.55rem 1.4rem;
+}
