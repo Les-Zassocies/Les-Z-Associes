@@ -16,27 +16,6 @@
     </div>
 </section>
 
-<section class="container section">
-    <h2>Comment ça se passe ?</h2>
-    <ol class="don-etapes-liste">
-        <li>
-            <span class="don-numero" aria-hidden="true">1</span>
-            <h3>Choisissez un montant</h3>
-            <p>Un montant proposé, ou le vôtre : à partir de 1 €.</p>
-        </li>
-        <li>
-            <span class="don-numero" aria-hidden="true">2</span>
-            <h3>Laissez vos coordonnées</h3>
-            <p>Uniquement ce qu’il faut pour que l’association puisse vous répondre.</p>
-        </li>
-        <li>
-            <span class="don-numero" aria-hidden="true">3</span>
-            <h3>L’association vous recontacte</h3>
-            <p>Le paiement en ligne n’est pas encore ouvert : votre don est enregistré et finalisé avec vous.</p>
-        </li>
-    </ol>
-</section>
-
 <section class="band band-dark">
     <div class="container band-row">
         <div>

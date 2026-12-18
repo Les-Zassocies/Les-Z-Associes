@@ -26,7 +26,8 @@ $erreur = static fn (string $champ): string => (string) ($erreurs[$champ] ?? '')
             <div class="don-merci" tabindex="-1">
                 <h2>Merci <?= esc($merci['prenom']) ?> !</h2>
                 <p>Votre don de <strong><?= esc($merci['montant']) ?></strong> est bien enregistré. L’association vous contactera pour le finaliser.</p>
-                <a class="btn btn-outline" href="<?= site_url('don') ?>#don-formulaire">Faire un autre don</a>
+                <?php // Le paramètre force le rechargement : sans lui, le lien pointerait vers la même adresse que la page de remerciement ?>
+                <a class="btn btn-outline" href="<?= site_url('don') ?>?nouveau#don-formulaire">Faire un autre don</a>
             </div>
         <?php else : ?>
             <h2 class="don-etape-titre" data-don-titre tabindex="-1">Faire un don</h2>
