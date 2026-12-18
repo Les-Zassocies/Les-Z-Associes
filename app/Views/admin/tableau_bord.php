@@ -22,6 +22,10 @@
             <h2>Textes du site</h2>
             <p>Modifier les textes des pages publiques.</p>
         </a>
+        <a class="admin-carte" href="<?= site_url('admin/coordonnees') ?>">
+            <h2>Coordonnées et réseaux</h2>
+            <p>E-mail, téléphone, adresse et liens des réseaux sociaux.</p>
+        </a>
     </div>
 
     <ul>
