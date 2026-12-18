@@ -50,17 +50,7 @@ $association = config('Association');
         </address>
 
         <h2 class="footer-title">Suivez-nous</h2>
-        <ul class="socials">
-            <?php foreach ($association->reseaux as $nom => $url) : ?>
-                <li>
-                    <?php if ($url !== '') : ?>
-                        <a href="<?= esc($url, 'attr') ?>" target="_blank" rel="noopener noreferrer"><?= esc($nom) ?><span class="sr-only"> (nouvel onglet)</span></a>
-                    <?php else : ?>
-                        <span><?= esc($nom) ?></span>
-                    <?php endif ?>
-                </li>
-            <?php endforeach ?>
-        </ul>
+        <?= view('layouts/partials/reseaux', ['classe' => 'socials', 'association' => $association]) ?>
 
         <p class="legal">
             <a href="<?= site_url('mentions-legales') ?>">Mentions légales</a> ·

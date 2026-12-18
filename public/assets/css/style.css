@@ -259,7 +259,11 @@ h2 { font-size: var(--title-2); }
 .footer-title { font-size: .75rem; text-transform: uppercase; color: var(--yellow); }
 .contact { display: flex; flex-wrap: wrap; gap: var(--space-m); margin-bottom: var(--space-m); font-style: normal; }
 .socials { display: flex; flex-wrap: wrap; gap: 2rem; }
-.site-footer .socials a { text-decoration: underline; }
+.site-footer .socials .social-card { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; transition: transform .2s ease; }
+.site-footer .socials .social-card img { width: 32px; height: 32px; object-fit: contain; border-radius: 8px; }
+.site-footer .socials a.social-card:hover, .site-footer .socials a.social-card:focus-visible { transform: translateY(-2px); text-decoration: underline; }
+.site-footer .socials .is-inactive { opacity: .55; }
+@media (prefers-reduced-motion: reduce) { .site-footer .socials .social-card { transition: none; } .site-footer .socials a.social-card:hover { transform: none; } }
 .legal { margin: 2rem 0 0; font-size: .8rem; }
 
 /* Tablettes et téléphones */
@@ -305,6 +309,11 @@ h2 { font-size: var(--title-2); }
 .contact-details dd { margin: .3rem 0 var(--space-m); overflow-wrap: anywhere; }
 .contact-socials { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-s); }
 .contact-socials li > * { display: block; padding: .7rem .85rem; border: 1px solid var(--border); border-radius: var(--radius-btn); background: var(--surface); }
+.contact-socials .social-card { display: flex; align-items: center; gap: .75rem; font-weight: 600; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+.contact-socials .social-card img { flex: none; width: 40px; height: 40px; object-fit: contain; border-radius: 10px; }
+.contact-socials a.social-card:hover, .contact-socials a.social-card:focus-visible { transform: translateY(-3px); box-shadow: 0 6px 16px rgb(0 0 0 / .15); }
+.contact-socials .social-card.is-inactive { opacity: .55; }
+@media (prefers-reduced-motion: reduce) { .contact-socials .social-card { transition: none; } .contact-socials a.social-card:hover { transform: none; } }
 .alert { padding: var(--space-s) var(--space-m); border-radius: var(--radius-btn); border: 2px solid; background: var(--surface); }
 .alert p { margin: 0; }
 .alert ul { list-style: disc; padding-left: 1.2rem; }

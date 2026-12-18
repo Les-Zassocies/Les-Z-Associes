@@ -75,7 +75,14 @@ class Association extends BaseConfig
     public string $adresse = 'Le Havre';
 
     /** @var array<string, string> Nom du réseau => adresse du profil */
-    public array $reseaux = ['Instagram' => '', 'Facebook' => '', 'TikTok' => '', 'Snapchat' => ''];
+    public array $reseaux = ['Instagram' => '', 'Facebook' => '', 'TikTok' => ''];
+
+    /** @var array<string, string> Nom du réseau => logo (chemin dans public/). Sans logo, le nom seul est affiché. */
+    public array $logosReseaux = [
+        'Instagram' => 'assets/img/instagram.png',
+        'Facebook'  => 'assets/img/facebook.png',
+        'TikTok'    => 'assets/img/tiktok.png',
+    ];
 
     /** Photo de la bannière d'accueil (chemin dans public/) : remplacer le fichier ou changer le chemin. */
     public string $banniere = 'assets/img/banniere.jpg';
