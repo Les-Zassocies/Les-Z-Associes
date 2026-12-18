@@ -2,13 +2,16 @@
 
 namespace Config;
 
+use App\Models\ReglageModel;
 use CodeIgniter\Config\BaseConfig;
+use Throwable;
 
 /**
  * Informations et textes propres à l'association (KAN-18, KAN-23, KAN-24).
  *
  * Emplacement unique : modifier ce fichier suffit à mettre la page à jour.
- * À relier à l'espace d'administration avec KAN-38.
+ * Les coordonnées et les liens des réseaux (email, telephone, adresse, reseaux) se modifient
+ * dans l'administration (KAN-61) : les valeurs ci-dessous servent de valeurs par défaut.
  */
 class Association extends BaseConfig
 {
@@ -88,4 +91,39 @@ class Association extends BaseConfig
     public string $banniere = 'assets/img/banniere.jpg';
 
     public string $banniereAlt = 'Des mains réunies en signe de solidarité';
+
+    public function __construct()
+    {
+        parent::__construct();
+
+        $this->appliquerReglages();
+    }
+
+    /**
+     * Remplace les coordonnées par celles enregistrées dans l'administration (KAN-61).
+     *
+     * Si la base est indisponible ou la table absente, les valeurs par défaut restent en place.
+     */
+    private function appliquerReglages(): void
+    {
+        try {
+            $reglages = model(ReglageModel::class)->enMap();
+        } catch (Throwable $e) {
+            log_message('error', 'Lecture des réglages impossible : {message}', ['message' => $e->getMessage()]);
+
+            return;
+        }
+
+        foreach (['email', 'telephone', 'adresse'] as $champ) {
+            if (isset($reglages[$champ])) {
+                $this->{$champ} = $reglages[$champ];
+            }
+        }
+
+        foreach (array_keys($this->reseaux) as $nom) {
+            if (isset($reglages['reseaux.' . $nom])) {
+                $this->reseaux[$nom] = $reglages['reseaux.' . $nom];
+            }
+        }
+    }
 }

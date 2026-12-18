@@ -95,6 +95,10 @@ $routes->group('admin', static function (RouteCollection $routes): void {
         $routes->get('textes/([0-9]{1,9})/modifier', 'Admin\Contenu::modifier/$1');
         $routes->post('textes/([0-9]{1,9})/modifier', 'Admin\Contenu::mettreAJour/$1');
 
+        // Coordonnées et réseaux sociaux (KAN-61).
+        $routes->get('coordonnees', 'Admin\Reglage::index');
+        $routes->post('coordonnees', 'Admin\Reglage::enregistrer');
+
         $routes->get('adhesions', 'Admin\Adhesion::index');
         $routes->get('adhesions/export', 'Admin\Adhesion::exporter');
         $routes->get('newsletter', 'Admin\Newsletter::index');
