@@ -1,11 +1,17 @@
 // Carrousel (événements, missions) : défilement lent en boucle, flèches et bouton pause.
 // Sans JavaScript, le fil reste une bande que l'on fait défiler à la main.
-document.querySelectorAll('[data-carrousel]').forEach((carrousel) => {
+const demarrer = (carrousel) => {
     const fil = carrousel.querySelector('.carrousel-fil');
     const originaux = [...fil.children];
 
     if (originaux.length < 2) {
         return; // une seule carte : elle reste fixe
+    }
+
+    // Sans mise en page (CSS pas encore appliqué), les cartes sont empilées et toutes les mesures valent 0 :
+    // la boucle de copies ci-dessous ne s'arrêterait jamais et la page se figerait (observé sous WebKit / Safari)
+    if (!(originaux[1].offsetLeft - originaux[0].offsetLeft > 0)) {
+        return;
     }
 
     const VITESSE = 40; // pixels par seconde
@@ -96,4 +102,13 @@ document.querySelectorAll('[data-carrousel]').forEach((carrousel) => {
             pause.textContent = enPause ? 'Reprendre le défilement' : 'Mettre en pause';
         });
     }
-});
+};
+
+// WebKit peut exécuter ce script avant que le CSS soit appliqué : on attend la fin du chargement
+const lancer = () => document.querySelectorAll('[data-carrousel]').forEach(demarrer);
+
+if (document.readyState === 'complete') {
+    lancer();
+} else {
+    window.addEventListener('load', lancer);
+}
