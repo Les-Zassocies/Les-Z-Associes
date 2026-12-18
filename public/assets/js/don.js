@@ -1,56 +1,23 @@
-// Modale de don en trois étapes (KAN-48, KAN-49).
-// Sans JavaScript, ou si <dialog> n'est pas pris en charge, le formulaire reste affiché en entier dans la page.
-const modale = document.getElementById('don-formulaire');
+// Carte de don en trois étapes (KAN-48, KAN-49).
+// Sans JavaScript, toutes les étapes restent affichées l'une sous l'autre dans la carte.
+const carte = document.getElementById('don-formulaire');
+const formulaire = carte?.querySelector('[data-don-form]');
 
-if (modale) {
-    if (typeof modale.showModal !== 'function') {
-        modale.classList.add('don-statique');
-    } else {
-        initialiser(modale);
-    }
+if (formulaire) {
+    initialiser(carte, formulaire);
 }
 
-function initialiser(modale) {
-    const formulaire = modale.querySelector('[data-don-form]');
+function initialiser(modale, formulaire) {
     const panneaux = [...modale.querySelectorAll('[data-don-panneau]')];
     const total = panneaux.length;
     const min = Number(modale.dataset.min);
     const max = Number(modale.dataset.max);
     let etape = Number(modale.dataset.etape) || 1;
 
-    // Ouverture et fermeture
-    const ouvrir = () => {
-        if (!modale.open) {
-            modale.showModal();
-        }
-        const merci = modale.querySelector('[data-don-merci]');
-        (merci ?? modale.querySelector('[data-don-titre]'))?.focus();
-    };
-
+    // Le bouton de la bannière (petits écrans) amène à la carte et place le focus dessus
     document.querySelectorAll('[data-don-ouvrir]').forEach((lien) => {
-        lien.addEventListener('click', (evenement) => {
-            evenement.preventDefault();
-            ouvrir();
-        });
+        lien.addEventListener('click', () => modale.querySelector('[data-don-titre]')?.focus());
     });
-
-    modale.querySelectorAll('[data-don-fermer]').forEach((bouton) => {
-        bouton.addEventListener('click', () => modale.close());
-    });
-
-    // Un clic sur le fond (hors de la boîte) ferme la modale
-    modale.addEventListener('click', (evenement) => {
-        if (evenement.target === modale) {
-            modale.close();
-        }
-    });
-
-    if (!formulaire) {
-        if (modale.dataset.ouvrir === '1') {
-            ouvrir();
-        }
-        return;
-    }
 
     const titre = modale.querySelector('[data-don-titre]');
     const progression = modale.querySelector('[data-don-progression]');
@@ -185,8 +152,4 @@ function initialiser(modale) {
     progression.hidden = false;
     majLibre();
     afficher(etape, false);
-
-    if (modale.dataset.ouvrir === '1') {
-        ouvrir();
-    }
 }

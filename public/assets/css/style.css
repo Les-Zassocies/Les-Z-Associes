@@ -369,16 +369,32 @@ h2 { font-size: var(--title-2); }
 .cookies-preferences__note { font-size: var(--text-small); color: var(--ink); }
 
 /* Page « Faire un don » (KAN-48, KAN-49) */
-.don-hero { position: relative; display: grid; align-items: end; min-height: min(70vh, 620px); color: var(--white); isolation: isolate; }
+.don-hero { position: relative; color: var(--white); isolation: isolate; }
 .don-hero > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
 .don-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(0 0 0 / .55); }
-.don-hero-contenu { padding-block: var(--space-l); }
+.don-hero :focus-visible { outline-color: var(--yellow); }
+
+/* Texte à gauche, carte de don à droite : la carte déborde un peu sous l'image */
+.don-hero-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 400px); gap: var(--space-l); align-items: end; padding-block: var(--space-l) 0; min-height: min(62vh, 560px); }
+.don-hero-contenu { padding-bottom: var(--space-l); }
 .don-hero h1 { max-width: 20ch; font-size: var(--title-2); }
 .don-hero .eyebrow, .don-hero .lead { color: inherit; }
 .don-hero .lead { max-width: 52ch; }
-.don-hero :focus-visible { outline-color: var(--yellow); }
+.don-carte { align-self: start; margin-top: var(--space-s); margin-bottom: -2.5rem; border-radius: var(--radius); background: var(--surface); color: var(--ink); box-shadow: 0 12px 32px rgb(0 0 0 / .25); overflow: hidden; }
+.don-carte :focus-visible { outline-color: var(--ink); }
+.don-hero + .section { padding-top: calc(var(--space-l) + 2.5rem); }
 
-.don-etapes-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--space-m); counter-reset: don; }
+.don-carte-entete { padding: 1rem 1.5rem; background: var(--black); color: var(--white); }
+.don-carte-titre { margin: 0; font-size: 1.15rem; font-weight: 700; }
+.don-progression { margin-top: .6rem; }
+.don-progression p { margin: 0 0 .4rem; font-size: var(--text-small); color: var(--white); opacity: .8; }
+.don-barre { height: 6px; border-radius: 3px; background: rgb(255 255 255 / .2); overflow: hidden; }
+.don-barre span { display: block; width: var(--avancement, 33%); height: 100%; background: var(--yellow); transition: width .25s ease; }
+.don-carte-corps { padding: clamp(1.25rem, 4vw, 1.75rem); }
+.don-etape-titre { font-size: 1.35rem; }
+.don-etape-titre:focus { outline: none; }
+
+.don-etapes-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--space-m); }
 .don-etapes-liste li { padding: var(--space-m); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
 .don-etapes-liste h3 { margin-bottom: .4rem; font-size: 1.15rem; }
 .don-etapes-liste p { margin: 0; color: var(--muted); }
@@ -388,21 +404,6 @@ h2 { font-size: var(--title-2); }
 .don-faq summary { padding-block: var(--space-s); font-weight: 600; cursor: pointer; }
 .don-faq p { margin: 0 0 var(--space-s); color: var(--muted); }
 
-/* Modale : fenêtre native <dialog> ; affichée dans la page sans JavaScript */
-.don-modale { width: min(100% - 1.5rem, 520px); max-height: calc(100dvh - 1.5rem); padding: 0; border: 0; border-radius: var(--radius); background: var(--surface); color: var(--ink); overflow: auto; }
-.don-modale::backdrop { background: rgb(0 0 0 / .6); }
-html:not(.js) .don-modale, .don-modale.don-statique { display: block; position: static; width: auto; max-width: 560px; margin: 0 auto var(--space-l); border: 1px solid var(--border); }
-.don-modale-corps { position: relative; padding: clamp(1.25rem, 5vw, 2rem); }
-.don-modale h2 { margin-right: 2.5rem; font-size: 1.6rem; }
-.don-modale h2:focus { outline: none; }
-.don-fermer { position: absolute; top: .75rem; right: .75rem; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 1.6rem; line-height: 1; cursor: pointer; }
-.don-fermer:hover { background: var(--border); }
-html:not(.js) .don-fermer, .don-statique .don-fermer { display: none; }
-
-.don-progression p { margin: 0 0 .4rem; font-size: var(--text-small); color: var(--muted); }
-.don-barre { height: 6px; margin-bottom: var(--space-m); border-radius: 3px; background: var(--border); overflow: hidden; }
-.don-barre span { display: block; width: var(--avancement, 33%); height: 100%; background: var(--ink); transition: width .25s ease; }
-
 .don-panneau { margin: 0; padding: 0; border: 0; }
 .don-panneau[hidden] { display: none; }
 .don-panneau legend { padding: 0; margin-bottom: var(--space-s); font-weight: 600; }
@@ -410,24 +411,36 @@ html:not(.js) .don-fermer, .don-statique .don-fermer { display: none; }
 .don-panneau + .don-panneau { margin-top: var(--space-m); }
 .js .don-panneau + .don-panneau { margin-top: 0; }
 
-.don-montants { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+.don-montants { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; }
 .don-montant { position: relative; margin: 0; font-weight: 600; }
-.don-montant:last-child { grid-column: span 2; }
 .don-montant input { position: absolute; opacity: 0; inset: 0; }
 .don-montant span { display: block; padding: .85rem .5rem; border: 1px solid var(--border); border-radius: var(--radius-btn); background: var(--surface); text-align: center; cursor: pointer; }
 .don-montant:hover span { border-color: var(--ink); }
 .don-montant input:checked + span { border-color: var(--yellow); background: var(--yellow); color: var(--black); font-weight: 700; }
 .don-montant input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+.don-montant:last-child { grid-column: 1 / -1; }
 .don-libre { margin-top: var(--space-s); }
 .don-libre[hidden] { display: none; }
+.don-libre-champ { display: flex; }
+.don-libre-champ input { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.don-libre-champ span { display: grid; place-items: center; padding-inline: 1rem; border: 1px solid var(--muted); border-left: 0; border-radius: 0 var(--radius-btn) var(--radius-btn) 0; background: var(--bg); font-weight: 600; }
 .don-recap { margin: 0 0 var(--space-s); font-size: 1.4rem; font-weight: 700; }
 .don-erreur { margin: .2rem 0 0; font-size: var(--text-small); color: light-dark(#a3261b, #ff9a8f); }
 .don-form input[aria-invalid="true"] { border-color: light-dark(#a3261b, #ff9a8f); }
 
 .don-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .6rem; margin-top: var(--space-m); }
+.don-actions .btn { flex: 1 1 auto; text-align: center; }
 .don-actions [hidden] { display: none; }
 .don-merci p { margin-bottom: var(--space-m); }
 .don-merci:focus { outline: none; }
 
-@media (max-width: 420px) { .don-montants { grid-template-columns: repeat(2, 1fr); } }
+/* Tablettes et téléphones : la carte passe sous le texte, en chevauchant l'image */
+@media (max-width: 900px) {
+    .don-hero-grille { grid-template-columns: 1fr; gap: var(--space-m); min-height: 0; }
+    .don-hero-contenu { padding-top: var(--space-l); padding-bottom: 0; }
+    .don-carte { margin-bottom: -2rem; }
+    .don-hero + .section { padding-top: calc(var(--space-l) + 2rem); }
+}
+/* Sur grand écran la carte est déjà visible : le bouton de la bannière ne sert qu'aux petits écrans */
+@media (min-width: 901px) { .don-hero-cta { display: none; } }
 @media (prefers-reduced-motion: reduce) { .don-barre span { transition: none; } }

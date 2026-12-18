@@ -16,7 +16,7 @@ class Don extends BaseController
     /** Montants proposés, en euros. Un montant libre reste possible. */
     private const MONTANTS = [10, 20, 50, 100];
 
-    /** Étape de la modale où se trouve chaque champ, pour rouvrir au bon endroit après une erreur. */
+    /** Étape du formulaire où se trouve chaque champ, pour reprendre au bon endroit après une erreur. */
     private const ETAPES = ['montant' => 1, 'prenom' => 2, 'nom' => 2, 'email' => 2, 'consentement' => 3];
 
     protected $helpers = ['url', 'form'];
@@ -26,7 +26,7 @@ class Don extends BaseController
         $erreurs = session('erreurs') ?? [];
         $merci   = session('don_ok');
 
-        // Rouvre la modale à la première étape en erreur
+        // Reprend à la première étape en erreur
         $etape = $erreurs === []
             ? 1
             : min(array_map(static fn (string $champ): int => self::ETAPES[$champ] ?? 1, array_keys($erreurs)));
@@ -39,7 +39,6 @@ class Don extends BaseController
             'maxEuros'    => DonModel::MONTANT_MAX / 100,
             'erreurs'     => $erreurs,
             'merci'       => $merci,
-            'ouvrir'      => $erreurs !== [] || $merci !== null,
             'etape'       => $etape,
         ]);
     }
@@ -84,12 +83,12 @@ class Don extends BaseController
         }
 
         if ($erreurs !== []) {
-            return redirect()->to(site_url('don'))->withInput()->with('erreurs', $erreurs);
+            return redirect()->to(site_url('don') . '#don-formulaire')->withInput()->with('erreurs', $erreurs);
         }
 
         $modele->insert($don);
 
-        return redirect()->to(site_url('don'))->with('don_ok', [
+        return redirect()->to(site_url('don') . '#don-formulaire')->with('don_ok', [
             'prenom'  => $don['prenom'],
             'montant' => DonModel::formater($don['montant_centimes']),
         ]);
