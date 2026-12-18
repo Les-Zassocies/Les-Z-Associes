@@ -32,6 +32,12 @@ $routes->group('benevole', static function (RouteCollection $routes): void {
     $routes->post('', 'Benevole::envoyer');
 });
 
+// Dons (KAN-48, KAN-49) : intention de don enregistrée, sans paiement en ligne. CSRF global (KAN-44).
+$routes->group('don', static function (RouteCollection $routes): void {
+    $routes->get('', 'Don::index');
+    $routes->post('', 'Don::enregistrer');
+});
+
 // Newsletter (KAN-56). Protection CSRF assurée globalement (KAN-44).
 $routes->group('newsletter', static function (RouteCollection $routes): void {
     $routes->get('', 'Newsletter::index');

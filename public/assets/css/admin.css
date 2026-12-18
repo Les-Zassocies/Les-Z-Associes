@@ -340,6 +340,7 @@ body.admin {
 }
 
 .admin-groupe legend {
+    grid-column: 1 / -1;
     float: left;
     width: 100%;
     padding: 0;
@@ -422,4 +423,6 @@ body.admin {
 
 .admin-form-barre .admin-bouton {
     padding: 0.55rem 1.4rem;
+    font: inherit;
+    font-weight: 600;
 }

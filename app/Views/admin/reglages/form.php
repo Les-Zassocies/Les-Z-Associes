@@ -58,6 +58,21 @@ $erreurChamp = static fn (string $champ): string => (string) ($erreurs[$champ] ?
         </fieldset>
 
         <fieldset class="admin-groupe">
+            <legend>Cagnotte en ligne</legend>
+            <p class="admin-aide">Adresse de la page de cagnotte (Cotizup ou autre) vers laquelle la page « Faire un don » invite à régler. Laissez vide pour ne proposer aucun lien.</p>
+
+            <div class="champ champ-large<?= $erreurChamp('lienCagnotte') !== '' ? ' champ-erreur' : '' ?>">
+                <label for="lienCagnotte">Lien de la cagnotte</label>
+                <input type="url" id="lienCagnotte" name="lienCagnotte" maxlength="255" placeholder="https://" autocomplete="off"
+                       value="<?= esc(old('lienCagnotte', $association->lienCagnotte, false), 'attr') ?>"
+                       <?= $erreurChamp('lienCagnotte') !== '' ? 'aria-invalid="true" aria-describedby="lienCagnotte-erreur"' : '' ?>>
+                <?php if ($erreurChamp('lienCagnotte') !== '') : ?>
+                    <p class="champ-message" id="lienCagnotte-erreur"><?= esc($erreurChamp('lienCagnotte')) ?></p>
+                <?php endif; ?>
+            </div>
+        </fieldset>
+
+        <fieldset class="admin-groupe">
             <legend>Réseaux sociaux</legend>
             <p class="admin-aide">Collez l’adresse complète du profil (https://…). Un champ vide masque le lien sur le site.</p>
 
